@@ -1,0 +1,209 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "template_literal_selector",
+        "severity": "error",
+        "message": "querySelector uses a template literal variable (e.g. `${compId}`). The HTML bundler's CSS parser crashes on these. Use a hardcoded string instead.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/pawanuniyara/Desktop/AI-Video-Editor/projects/Vid-01-v2/project/compositions/voice_pipeline.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Replace the template literal variable with a hardcoded string. The bundler's CSS parser cannot handle interpolated variables in script content."
+      }
+    ],
+    "filesScanned": 9
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 29.5,
+    "samples": [
+      0.2,
+      2.1,
+      4.6,
+      6.3,
+      9.1,
+      12.5,
+      15.2,
+      18,
+      22.5,
+      27.8
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.2,
+      4.6,
+      9.1,
+      15.2,
+      27.8
+    ],
+    "checked": 33,
+    "passed": 33
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"KYA AAP JAANTE HO?\" (4 words) is on screen 1.14 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "KYA AAP JAANTE HO?",
+        "selector": "#hook-kicker",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hook.html",
+        "bbox": {
+          "x": 124,
+          "y": 357,
+          "width": 345.09,
+          "height": 143.47000000000003
+        },
+        "time": 0,
+        "words": 4,
+        "seconds": 1.137,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 0,
+            "opacity": 1,
+            "heightPx": 143
+          },
+          {
+            "time": 0.125,
+            "opacity": 1,
+            "heightPx": 143
+          },
+          {
+            "time": 0.25,
+            "opacity": 1,
+            "heightPx": 143
+          },
+          {
+            "time": 0.375,
+            "opacity": 1,
+            "heightPx": 143
+          },
+          {
+            "time": 0.75,
+            "opacity": 1,
+            "heightPx": 143
+          },
+          {
+            "time": 0.875,
+            "opacity": 1,
+            "heightPx": 143
+          },
+          {
+            "time": 1,
+            "opacity": 1,
+            "heightPx": 143
+          },
+          {
+            "time": 1.125,
+            "opacity": 0.81,
+            "heightPx": 143
+          },
+          {
+            "time": 1.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.5,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 236
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": true,
+    "files": [
+      ".hyperframes/artifacts/snapshots/b559d8d2-075d-4773-847d-043773987c78/frame-00-at-0.2s.png",
+      ".hyperframes/artifacts/snapshots/b559d8d2-075d-4773-847d-043773987c78/frame-01-at-4.6s.png",
+      ".hyperframes/artifacts/snapshots/b559d8d2-075d-4773-847d-043773987c78/frame-02-at-9.1s.png",
+      ".hyperframes/artifacts/snapshots/b559d8d2-075d-4773-847d-043773987c78/frame-03-at-15.2s.png",
+      ".hyperframes/artifacts/snapshots/b559d8d2-075d-4773-847d-043773987c78/frame-04-at-27.8s.png"
+    ],
+    "times": [
+      0.2,
+      4.6,
+      9.1,
+      15.2,
+      27.8
+    ],
+    "findingFiles": []
+  }
+}

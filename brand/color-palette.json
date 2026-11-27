@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "brand": {
+    "name": "[Brand Name]",
+    "workingIdentifier": "AI-Video-Editor",
+    "aesthetic": "Dark Precision Tech",
+    "paletteName": "Electric Indigo + Cyan Signal",
+    "videoType": "Tech / AI educational tutorials & deep-dive explainers",
+    "targetAudience": "Software developers, AI engineers & technical builders"
+  },
+  "format": {
+    "aspectRatio": "16:9",
+    "masterResolution": {
+      "width": 3840,
+      "height": 2160,
+      "label": "4K UHD"
+    },
+    "secondaryResolution": {
+      "width": 1920,
+      "height": 1080,
+      "label": "Full HD"
+    },
+    "fps": 60,
+    "safeMargins4k": {
+      "horizontalPx": 160,
+      "verticalPx": 120
+    },
+    "verticalSafeZone9x16In4k": {
+      "width": 1215,
+      "height": 2160,
+      "xOffset": 1312
+    }
+  },
+  "colors": {
+    "background": {
+      "canvas": "#09090B",
+      "frame": "#111114",
+      "surface": "#18181B",
+      "surfaceHover": "#222227",
+      "captionPill": "rgba(24, 24, 27, 0.85)",
+      "backdropDim": "rgba(9, 9, 11, 0.55)"
+    },
+    "border": {
+      "hairline": "#27272A",
+      "subtle": "rgba(255, 255, 255, 0.08)",
+      "accentRing": "rgba(99, 102, 241, 0.45)"
+    },
+    "accent": {
+      "primary": "#6366F1",
+      "primaryLight": "#818CF8",
+      "primaryGlow": "rgba(99, 102, 241, 0.18)",
+      "signal": "#22D3EE",
+      "signalSoft": "rgba(34, 211, 238, 0.14)",
+      "gradientPrimary": "linear-gradient(135deg, #6366F1 0%, #22D3EE 100%)"
+    },
+    "text": {
+      "primary": "#F4F4F5",
+      "secondary": "#A1A1AA",
+      "muted": "#71717A"
+    },
+    "semantic": {
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "error": "#F43F5E",
+      "info": "#38BDF8"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "display": {
+        "family": "Space Grotesk",
+        "weights": [600, 700],
+        "letterSpacing": "-0.02em",
+        "lineHeight": 1.08,
+        "license": "SIL Open Font License 1.1"
+      },
+      "uiBody": {
+        "family": "Inter",
+        "weights": [400, 500, 600],
+        "letterSpacing": "-0.01em",
+        "lineHeight": 1.35,
+        "license": "SIL Open Font License 1.1"
+      },
+      "mono": {
+        "family": "JetBrains Mono",
+        "weights": [400, 500, 600],
+        "letterSpacing": "0em",
+        "lineHeight": 1.45,
+        "license": "SIL Open Font License 1.1"
+      }
+    },
+    "scale4kPx": {
+      "heroTitle": 128,
+      "sectionHeading": 72,
+      "caption": 52,
+      "lowerThirdPrimary": 48,
+      "codeMax": 40,
+      "codeMin": 28,
+      "lowerThirdSubtitle": 32,
+      "eyebrowBadge": 28
+    }
+  },
+  "staging": {
+    "mode": "hybrid-talking-head-and-screen",
+    "screenFrame": {
+      "padding4kPx": 80,
+      "radius4kPx": 20,
+      "border": "#27272A",
+      "shadow": "0 24px 64px rgba(0, 0, 0, 0.65)"
+    },
+    "pipCard": {
+      "position": "bottom-right",
+      "inset4kPx": 80,
+      "radius4kPx": 16,
+      "width4kPx": 540,
+      "height4kPx": 340,
+      "border": "#27272A",
+      "outerRing": "rgba(99, 102, 241, 0.45)",
+      "glowShadow": "0 12px 32px rgba(99, 102, 241, 0.18)"
+    }
+  },
+  "captions": {
+    "mode": "contextual-highlighted",
+    "suppressWhenCodeOccupiesBottomFrame": true,
+    "maxLines": 2,
+    "wordsPerChunk": [4, 7],
+    "activeWordColor": "#22D3EE",
+    "defaultWordColor": "#F4F4F5",
+    "pillBackground": "rgba(24, 24, 27, 0.85)",
+    "pillBorder": "#27272A",
+    "pillRadius4kPx": 14
+  },
+  "motion": {
+    "easingEnter": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "easingExit": "cubic-bezier(0.4, 0, 1, 1)",
+    "screenZoomDurationMs": [250, 400],
+    "maxScreenZoomPercent": 220,
+    "aCamPunchInPercent": [105, 112],
+    "chapterTransitionDurationMs": [150, 250],
+    "components": [
+      "lower-thirds",
+      "chapter-title-cards",
+      "code-ui-spotlight-callouts",
+      "system-architecture-diagrams",
+      "modular-outro-end-screen"
+    ]
+  },
+  "mediaPolicy": {
+    "bRoll": "purposeful-technical-only",
+    "allowMemeReactionGifs": false
+  },
+  "audio": {
+    "masterIntegratedLufs": -14.0,
+    "truePeakDbtp": -1.0,
+    "dialogueLufsRange": [-16.0, -14.0],
+    "musicUnderscore": {
+      "style": "dark-ambient-electronic",
+      "duckedLufsRange": [-30.0, -26.0],
+      "muteDuringDenseCodeWalkthroughs": true
+    },
+    "sfx": {
+      "style": "micro-ui-clicks-and-soft-swooshes",
+      "lufsRange": [-22.0, -18.0]
+    }
+  },
+  "pacing": {
+    "visualStateChangeIntervalSec": [5, 10],
+    "denseCodeReadingPauseSec": [1.5, 3.0],
+    "deadAirTrimming": "tight-natural-cadence"
+  }
+}

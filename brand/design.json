@@ -1,0 +1,24 @@
+{
+  "background": "#09090B",
+  "surface": "#18181B",
+  "border": "#27272A",
+  "text": "#F4F4F5",
+  "text_secondary": "#A1A1AA",
+  "accent": "#6366F1",
+  "accent_2": "#22D3EE",
+  "font_title": "Space Grotesk Bold",
+  "font_body": "Inter SemiBold",
+  "font_mono": "JetBrains Mono",
+  "caption_size": 52,
+  "caption_position": "bottom",
+  "caption_highlight": "#22D3EE",
+  "sfx": [
+    "click",
+    "whoosh",
+    "pop",
+    "ding"
+  ],
+  "music": true,
+  "max_hold": 4.5,
+  "source_brand_system": "brand/color-palette.json"
+}

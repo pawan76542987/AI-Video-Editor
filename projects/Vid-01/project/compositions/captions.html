@@ -1,0 +1,1165 @@
+<template id="captions-template">
+  <style>
+/* vietnamese */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/Space_Grotesk_V8mDoQDjQSkFtoMM3T6r8E7mPb54C-s0.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/Space_Grotesk_V8mDoQDjQSkFtoMM3T6r8E7mPb94C-s0.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/Space_Grotesk_V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/Space_Grotesk_V8mDoQDjQSkFtoMM3T6r8E7mPb54C-s0.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/Space_Grotesk_V8mDoQDjQSkFtoMM3T6r8E7mPb94C-s0.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/Space_Grotesk_V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/Space_Grotesk_V8mDoQDjQSkFtoMM3T6r8E7mPb54C-s0.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/Space_Grotesk_V8mDoQDjQSkFtoMM3T6r8E7mPb94C-s0.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/Space_Grotesk_V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/Space_Grotesk_V8mDoQDjQSkFtoMM3T6r8E7mPb54C-s0.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/Space_Grotesk_V8mDoQDjQSkFtoMM3T6r8E7mPb94C-s0.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/Space_Grotesk_V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/Inter_0.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/Inter_4.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/Inter_1.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/Inter_6.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/Inter_2.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/Inter_3.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/Inter_5.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/Inter_0.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/Inter_4.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/Inter_1.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/Inter_6.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/Inter_2.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/Inter_3.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/Inter_5.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/Inter_0.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/Inter_4.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/Inter_1.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/Inter_6.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/Inter_2.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/Inter_3.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/Inter_5.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/Inter_0.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/Inter_4.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/Inter_1.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/Inter_6.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/Inter_2.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/Inter_3.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/Inter_5.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url("assets/fonts/Inter_0.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url("assets/fonts/Inter_4.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url("assets/fonts/Inter_1.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url("assets/fonts/Inter_6.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url("assets/fonts/Inter_2.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url("assets/fonts/Inter_3.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url("assets/fonts/Inter_5.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url("assets/fonts/Inter_0.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url("assets/fonts/Inter_4.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url("assets/fonts/Inter_1.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url("assets/fonts/Inter_6.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url("assets/fonts/Inter_2.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url("assets/fonts/Inter_3.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url("assets/fonts/Inter_5.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx3cwhsk.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxTcwhsk.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxPcwhsk.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwhsk.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx3cwhsk.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxTcwhsk.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxPcwhsk.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwhsk.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx3cwhsk.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxTcwhsk.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxPcwhsk.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwhsk.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx3cwhsk.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxTcwhsk.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxPcwhsk.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwhsk.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx3cwhsk.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxTcwhsk.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxPcwhsk.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx_cwhsk.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwhsk.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url("assets/fonts/JetBrains_Mono_tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+:root {
+  --bg-canvas: #09090B;
+  --bg-frame: #111114;
+  --bg-surface: #18181B;
+  --bg-hover: #222227;
+  --border: #27272A;
+  --accent: #6366F1;
+  --accent-light: #A5B4FC;
+  --signal: #22D3EE;
+  --text: #F4F4F5;
+  --text-sec: #D4D4D8;
+  --text-muted: #A1A1AA;
+  --ok: #34D399;
+  --err: #FB7185;
+  --warn: #FBBF24;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+
+#root {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  background: transparent;
+}
+.cap-stage {
+  position: absolute;
+  left: 136px;
+  width: 736px;
+  top: 1094px;
+  height: 138px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+.cap-group {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  opacity: 0;
+  visibility: hidden;
+}
+.cap-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 12px;
+  padding: 14px 24px;
+  border-radius: 14px;
+  background: rgba(24, 24, 27, 0.90);
+  border: 1px solid #27272A;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  overflow: visible;
+}
+.cw {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1.25;
+  color: #F4F4F5;
+  letter-spacing: -0.01em;
+}
+
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920" data-start="0" data-duration="29.500">
+    <div id="cap-stage" class="cap-stage clip" data-start="0" data-duration="29.500" data-track-index="0">
+            <div id="cg-0" class="cap-group"><div class="cap-pill"><span id="cw-0-0" class="cw">Kya</span> <span id="cw-0-1" class="cw">aap</span> <span id="cw-0-2" class="cw">jaante</span> <span id="cw-0-3" class="cw">ho?</span></div></div>
+      <div id="cg-1" class="cap-group"><div class="cap-pill"><span id="cw-1-0" class="cw">Kya</span> <span id="cw-1-1" class="cw">AI</span> <span id="cw-1-2" class="cw">aapki</span></div></div>
+      <div id="cg-2" class="cap-group"><div class="cap-pill"><span id="cw-2-0" class="cw">poori</span> <span id="cw-2-1" class="cw">video</span> <span id="cw-2-2" class="cw">edit</span></div></div>
+      <div id="cg-3" class="cap-group"><div class="cap-pill"><span id="cw-3-0" class="cw">kar</span> <span id="cw-3-1" class="cw">sakta</span> <span id="cw-3-2" class="cw">hai?</span></div></div>
+      <div id="cg-4" class="cap-group"><div class="cap-pill"><span id="cw-4-0" class="cw">Bina</span> <span id="cw-4-1" class="cw">Premiere</span> <span id="cw-4-2" class="cw">Pro</span></div></div>
+      <div id="cg-5" class="cap-group"><div class="cap-pill"><span id="cw-5-0" class="cw">aur</span> <span id="cw-5-1" class="cw">bina</span> <span id="cw-5-2" class="cw">expensive</span></div></div>
+      <div id="cg-6" class="cap-group"><div class="cap-pill"><span id="cw-6-0" class="cw">video</span> <span id="cw-6-1" class="cw">editing</span> <span id="cw-6-2" class="cw">software</span> <span id="cw-6-3" class="cw">ke,</span></div></div>
+      <div id="cg-7" class="cap-group"><div class="cap-pill"><span id="cw-7-0" class="cw">Google</span> <span id="cw-7-1" class="cw">Antigravity</span> <span id="cw-7-2" class="cw">aur</span></div></div>
+      <div id="cg-8" class="cap-group"><div class="cap-pill"><span id="cw-8-0" class="cw">HyperFrames</span> <span id="cw-8-1" class="cw">ki</span> <span id="cw-8-2" class="cw">madad</span></div></div>
+      <div id="cg-9" class="cap-group"><div class="cap-pill"><span id="cw-9-0" class="cw">se</span> <span id="cw-9-1" class="cw">aap</span> <span id="cw-9-2" class="cw">apni</span></div></div>
+      <div id="cg-10" class="cap-group"><div class="cap-pill"><span id="cw-10-0" class="cw">voice</span> <span id="cw-10-1" class="cw">recording</span> <span id="cw-10-2" class="cw">ko</span></div></div>
+      <div id="cg-11" class="cap-group"><div class="cap-pill"><span id="cw-11-0" class="cw">ek</span> <span id="cw-11-1" class="cw">professional</span> <span id="cw-11-2" class="cw">video</span></div></div>
+      <div id="cg-12" class="cap-group"><div class="cap-pill"><span id="cw-12-0" class="cw">mein</span> <span id="cw-12-1" class="cw">convert</span> <span id="cw-12-2" class="cw">kar</span></div></div>
+      <div id="cg-13" class="cap-group"><div class="cap-pill"><span id="cw-13-0" class="cw">sakte</span> <span id="cw-13-1" class="cw">ho.</span></div></div>
+      <div id="cg-14" class="cap-group"><div class="cap-pill"><span id="cw-14-0" class="cw">Automatic</span> <span id="cw-14-1" class="cw">captions,</span></div></div>
+      <div id="cg-15" class="cap-group"><div class="cap-pill"><span id="cw-15-0" class="cw">smooth</span> <span id="cw-15-1" class="cw">transitions,</span></div></div>
+      <div id="cg-16" class="cap-group"><div class="cap-pill"><span id="cw-16-0" class="cw">motion</span> <span id="cw-16-1" class="cw">graphics</span> <span id="cw-16-2" class="cw">aur</span></div></div>
+      <div id="cg-17" class="cap-group"><div class="cap-pill"><span id="cw-17-0" class="cw">sound</span> <span id="cw-17-1" class="cw">effects,</span></div></div>
+      <div id="cg-18" class="cap-group"><div class="cap-pill"><span id="cw-18-0" class="cw">sab</span> <span id="cw-18-1" class="cw">kuch</span> <span id="cw-18-2" class="cw">AI</span></div></div>
+      <div id="cg-19" class="cap-group"><div class="cap-pill"><span id="cw-19-0" class="cw">ki</span> <span id="cw-19-1" class="cw">madad</span> <span id="cw-19-2" class="cw">se.</span></div></div>
+      <div id="cg-20" class="cap-group"><div class="cap-pill"><span id="cw-20-0" class="cw">Aapko</span> <span id="cw-20-1" class="cw">bas</span> <span id="cw-20-2" class="cw">apni</span></div></div>
+      <div id="cg-21" class="cap-group"><div class="cap-pill"><span id="cw-21-0" class="cw">audio</span> <span id="cw-21-1" class="cw">deni</span> <span id="cw-21-2" class="cw">hai</span></div></div>
+      <div id="cg-22" class="cap-group"><div class="cap-pill"><span id="cw-22-0" class="cw">aur</span> <span id="cw-22-1" class="cw">batana</span> <span id="cw-22-2" class="cw">hai</span></div></div>
+      <div id="cg-23" class="cap-group"><div class="cap-pill"><span id="cw-23-0" class="cw">ki</span> <span id="cw-23-1" class="cw">video</span> <span id="cw-23-2" class="cw">kis</span></div></div>
+      <div id="cg-24" class="cap-group"><div class="cap-pill"><span id="cw-24-0" class="cw">style</span> <span id="cw-24-1" class="cw">mein</span> <span id="cw-24-2" class="cw">chahiye.</span></div></div>
+      <div id="cg-25" class="cap-group"><div class="cap-pill"><span id="cw-25-0" class="cw">Yahi</span> <span id="cw-25-1" class="cw">hai</span> <span id="cw-25-2" class="cw">AI</span></div></div>
+      <div id="cg-26" class="cap-group"><div class="cap-pill"><span id="cw-26-0" class="cw">powered</span> <span id="cw-26-1" class="cw">video</span> <span id="cw-26-2" class="cw">editing.</span></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#cg-0", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-0", { visibility: "visible" }, 0.020);
+      tl.fromTo("#cg-0", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 0.020);
+      tl.to("#cw-0-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 0.020);
+      tl.to("#cw-0-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 0.260);
+      tl.to("#cw-0-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 0.260);
+      tl.to("#cw-0-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 0.420);
+      tl.to("#cw-0-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 0.420);
+      tl.to("#cw-0-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 0.700);
+      tl.to("#cw-0-3", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 0.700);
+      tl.to("#cw-0-3", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 0.840);
+      tl.to("#cg-0", { opacity: 0, duration: 0.09, ease: "power2.in" }, 1.020);
+      tl.set("#cg-0", { opacity: 0, visibility: "hidden" }, 1.120);
+      tl.set("#cg-1", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-1", { visibility: "visible" }, 1.150);
+      tl.fromTo("#cg-1", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 1.150);
+      tl.to("#cw-1-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 1.180);
+      tl.to("#cw-1-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 1.380);
+      tl.to("#cw-1-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 1.380);
+      tl.to("#cw-1-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 1.640);
+      tl.to("#cw-1-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 1.640);
+      tl.to("#cw-1-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 1.890);
+      tl.to("#cg-1", { opacity: 0, duration: 0.09, ease: "power2.in" }, 1.830);
+      tl.set("#cg-1", { opacity: 0, visibility: "hidden" }, 1.930);
+      tl.set("#cg-2", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-2", { visibility: "visible" }, 1.930);
+      tl.fromTo("#cg-2", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 1.930);
+      tl.to("#cw-2-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 1.960);
+      tl.to("#cw-2-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 2.360);
+      tl.to("#cw-2-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 2.360);
+      tl.to("#cw-2-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 2.560);
+      tl.to("#cw-2-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 2.560);
+      tl.to("#cw-2-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 2.710);
+      tl.to("#cg-2", { opacity: 0, duration: 0.09, ease: "power2.in" }, 2.650);
+      tl.set("#cg-2", { opacity: 0, visibility: "hidden" }, 2.750);
+      tl.set("#cg-3", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-3", { visibility: "visible" }, 2.750);
+      tl.fromTo("#cg-3", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 2.750);
+      tl.to("#cw-3-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 2.780);
+      tl.to("#cw-3-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 2.980);
+      tl.to("#cw-3-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 2.980);
+      tl.to("#cw-3-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 3.280);
+      tl.to("#cw-3-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 3.280);
+      tl.to("#cw-3-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 3.420);
+      tl.to("#cg-3", { opacity: 0, duration: 0.09, ease: "power2.in" }, 3.544);
+      tl.set("#cg-3", { opacity: 0, visibility: "hidden" }, 3.644);
+      tl.set("#cg-4", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-4", { visibility: "visible" }, 3.644);
+      tl.fromTo("#cg-4", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 3.644);
+      tl.to("#cw-4-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 3.674);
+      tl.to("#cw-4-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 3.934);
+      tl.to("#cw-4-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 3.934);
+      tl.to("#cw-4-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 4.354);
+      tl.to("#cw-4-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 4.354);
+      tl.to("#cw-4-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 4.564);
+      tl.to("#cg-4", { opacity: 0, duration: 0.09, ease: "power2.in" }, 4.504);
+      tl.set("#cg-4", { opacity: 0, visibility: "hidden" }, 4.604);
+      tl.set("#cg-5", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-5", { visibility: "visible" }, 4.604);
+      tl.fromTo("#cg-5", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 4.604);
+      tl.to("#cw-5-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 4.634);
+      tl.to("#cw-5-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 5.044);
+      tl.to("#cw-5-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 5.044);
+      tl.to("#cw-5-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 5.384);
+      tl.to("#cw-5-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 5.384);
+      tl.to("#cw-5-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 5.994);
+      tl.to("#cg-5", { opacity: 0, duration: 0.09, ease: "power2.in" }, 5.934);
+      tl.set("#cg-5", { opacity: 0, visibility: "hidden" }, 6.034);
+      tl.set("#cg-6", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-6", { visibility: "visible" }, 6.034);
+      tl.fromTo("#cg-6", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 6.034);
+      tl.to("#cw-6-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 6.064);
+      tl.to("#cw-6-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 6.504);
+      tl.to("#cw-6-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 6.504);
+      tl.to("#cw-6-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 6.744);
+      tl.to("#cw-6-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 6.744);
+      tl.to("#cw-6-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 7.264);
+      tl.to("#cw-6-3", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 7.264);
+      tl.to("#cw-6-3", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 7.544);
+      tl.to("#cg-6", { opacity: 0, duration: 0.09, ease: "power2.in" }, 7.678);
+      tl.set("#cg-6", { opacity: 0, visibility: "hidden" }, 7.778);
+      tl.set("#cg-7", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-7", { visibility: "visible" }, 7.778);
+      tl.fromTo("#cg-7", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 7.778);
+      tl.to("#cw-7-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 7.808);
+      tl.to("#cw-7-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 8.188);
+      tl.to("#cw-7-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 8.188);
+      tl.to("#cw-7-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 8.988);
+      tl.to("#cw-7-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 8.988);
+      tl.to("#cw-7-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 9.198);
+      tl.to("#cg-7", { opacity: 0, duration: 0.09, ease: "power2.in" }, 9.138);
+      tl.set("#cg-7", { opacity: 0, visibility: "hidden" }, 9.238);
+      tl.set("#cg-8", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-8", { visibility: "visible" }, 9.238);
+      tl.fromTo("#cg-8", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 9.238);
+      tl.to("#cw-8-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 9.268);
+      tl.to("#cw-8-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 9.928);
+      tl.to("#cw-8-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 9.928);
+      tl.to("#cw-8-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 10.068);
+      tl.to("#cw-8-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 10.068);
+      tl.to("#cw-8-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 10.218);
+      tl.to("#cg-8", { opacity: 0, duration: 0.09, ease: "power2.in" }, 10.158);
+      tl.set("#cg-8", { opacity: 0, visibility: "hidden" }, 10.258);
+      tl.set("#cg-9", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-9", { visibility: "visible" }, 10.258);
+      tl.fromTo("#cg-9", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 10.258);
+      tl.to("#cw-9-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 10.288);
+      tl.to("#cw-9-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 10.428);
+      tl.to("#cw-9-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 10.428);
+      tl.to("#cw-9-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 10.901);
+      tl.to("#cw-9-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 10.901);
+      tl.to("#cw-9-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 11.051);
+      tl.to("#cg-9", { opacity: 0, duration: 0.09, ease: "power2.in" }, 10.991);
+      tl.set("#cg-9", { opacity: 0, visibility: "hidden" }, 11.091);
+      tl.set("#cg-10", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-10", { visibility: "visible" }, 11.091);
+      tl.fromTo("#cg-10", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 11.091);
+      tl.to("#cw-10-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 11.121);
+      tl.to("#cw-10-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 11.421);
+      tl.to("#cw-10-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 11.421);
+      tl.to("#cw-10-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 11.841);
+      tl.to("#cw-10-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 11.841);
+      tl.to("#cw-10-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 12.071);
+      tl.to("#cg-10", { opacity: 0, duration: 0.09, ease: "power2.in" }, 12.011);
+      tl.set("#cg-10", { opacity: 0, visibility: "hidden" }, 12.111);
+      tl.set("#cg-11", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-11", { visibility: "visible" }, 12.111);
+      tl.fromTo("#cg-11", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 12.111);
+      tl.to("#cw-11-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 12.141);
+      tl.to("#cw-11-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 12.341);
+      tl.to("#cw-11-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 12.341);
+      tl.to("#cw-11-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 12.761);
+      tl.to("#cw-11-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 12.761);
+      tl.to("#cw-11-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 13.111);
+      tl.to("#cg-11", { opacity: 0, duration: 0.09, ease: "power2.in" }, 13.051);
+      tl.set("#cg-11", { opacity: 0, visibility: "hidden" }, 13.151);
+      tl.set("#cg-12", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-12", { visibility: "visible" }, 13.151);
+      tl.fromTo("#cg-12", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 13.151);
+      tl.to("#cw-12-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 13.181);
+      tl.to("#cw-12-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 13.341);
+      tl.to("#cw-12-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 13.341);
+      tl.to("#cw-12-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 13.681);
+      tl.to("#cw-12-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 13.681);
+      tl.to("#cw-12-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 13.851);
+      tl.to("#cg-12", { opacity: 0, duration: 0.09, ease: "power2.in" }, 13.791);
+      tl.set("#cg-12", { opacity: 0, visibility: "hidden" }, 13.891);
+      tl.set("#cg-13", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-13", { visibility: "visible" }, 13.891);
+      tl.fromTo("#cg-13", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 13.891);
+      tl.to("#cw-13-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 13.921);
+      tl.to("#cw-13-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 14.181);
+      tl.to("#cw-13-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 14.181);
+      tl.to("#cw-13-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 14.301);
+      tl.to("#cg-13", { opacity: 0, duration: 0.09, ease: "power2.in" }, 14.395);
+      tl.set("#cg-13", { opacity: 0, visibility: "hidden" }, 14.495);
+      tl.set("#cg-14", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-14", { visibility: "visible" }, 14.495);
+      tl.fromTo("#cg-14", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 14.495);
+      tl.to("#cw-14-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 14.525);
+      tl.to("#cw-14-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 15.065);
+      tl.to("#cw-14-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 15.065);
+      tl.to("#cw-14-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 15.505);
+      tl.to("#cg-14", { opacity: 0, duration: 0.09, ease: "power2.in" }, 15.685);
+      tl.set("#cg-14", { opacity: 0, visibility: "hidden" }, 15.785);
+      tl.set("#cg-15", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-15", { visibility: "visible" }, 16.095);
+      tl.fromTo("#cg-15", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 16.095);
+      tl.to("#cw-15-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 16.125);
+      tl.to("#cw-15-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 16.365);
+      tl.to("#cw-15-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 16.365);
+      tl.to("#cw-15-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 16.885);
+      tl.to("#cg-15", { opacity: 0, duration: 0.09, ease: "power2.in" }, 17.065);
+      tl.set("#cg-15", { opacity: 0, visibility: "hidden" }, 17.165);
+      tl.set("#cg-16", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-16", { visibility: "visible" }, 17.293);
+      tl.fromTo("#cg-16", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 17.293);
+      tl.to("#cw-16-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 17.323);
+      tl.to("#cw-16-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 17.683);
+      tl.to("#cw-16-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 17.683);
+      tl.to("#cw-16-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 18.143);
+      tl.to("#cw-16-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 18.143);
+      tl.to("#cw-16-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 18.533);
+      tl.to("#cg-16", { opacity: 0, duration: 0.09, ease: "power2.in" }, 18.473);
+      tl.set("#cg-16", { opacity: 0, visibility: "hidden" }, 18.573);
+      tl.set("#cg-17", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-17", { visibility: "visible" }, 18.573);
+      tl.fromTo("#cg-17", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 18.573);
+      tl.to("#cw-17-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 18.603);
+      tl.to("#cw-17-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 19.043);
+      tl.to("#cw-17-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 19.043);
+      tl.to("#cw-17-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 19.483);
+      tl.to("#cg-17", { opacity: 0, duration: 0.09, ease: "power2.in" }, 19.553);
+      tl.set("#cg-17", { opacity: 0, visibility: "hidden" }, 19.653);
+      tl.set("#cg-18", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-18", { visibility: "visible" }, 19.653);
+      tl.fromTo("#cg-18", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 19.653);
+      tl.to("#cw-18-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 19.683);
+      tl.to("#cw-18-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 20.028);
+      tl.to("#cw-18-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 20.028);
+      tl.to("#cw-18-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 20.288);
+      tl.to("#cw-18-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 20.288);
+      tl.to("#cw-18-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 20.498);
+      tl.to("#cg-18", { opacity: 0, duration: 0.09, ease: "power2.in" }, 20.438);
+      tl.set("#cg-18", { opacity: 0, visibility: "hidden" }, 20.538);
+      tl.set("#cg-19", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-19", { visibility: "visible" }, 20.538);
+      tl.fromTo("#cg-19", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 20.538);
+      tl.to("#cw-19-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 20.568);
+      tl.to("#cw-19-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 20.748);
+      tl.to("#cw-19-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 20.748);
+      tl.to("#cw-19-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 20.968);
+      tl.to("#cw-19-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 20.968);
+      tl.to("#cw-19-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 21.108);
+      tl.to("#cg-19", { opacity: 0, duration: 0.09, ease: "power2.in" }, 21.176);
+      tl.set("#cg-19", { opacity: 0, visibility: "hidden" }, 21.276);
+      tl.set("#cg-20", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-20", { visibility: "visible" }, 21.276);
+      tl.fromTo("#cg-20", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 21.276);
+      tl.to("#cw-20-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 21.306);
+      tl.to("#cw-20-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 21.726);
+      tl.to("#cw-20-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 21.726);
+      tl.to("#cw-20-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 21.906);
+      tl.to("#cw-20-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 21.906);
+      tl.to("#cw-20-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 22.076);
+      tl.to("#cg-20", { opacity: 0, duration: 0.09, ease: "power2.in" }, 22.016);
+      tl.set("#cg-20", { opacity: 0, visibility: "hidden" }, 22.116);
+      tl.set("#cg-21", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-21", { visibility: "visible" }, 22.116);
+      tl.fromTo("#cg-21", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 22.116);
+      tl.to("#cw-21-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 22.146);
+      tl.to("#cw-21-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 22.446);
+      tl.to("#cw-21-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 22.446);
+      tl.to("#cw-21-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 22.846);
+      tl.to("#cw-21-2", { color: "#22D3EE", scale: 1.04, duration: 0.025, ease: "power2.out" }, 22.846);
+      tl.to("#cw-21-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 22.901);
+      tl.to("#cg-21", { opacity: 0, duration: 0.09, ease: "power2.in" }, 22.836);
+      tl.set("#cg-21", { opacity: 0, visibility: "hidden" }, 22.936);
+      tl.set("#cg-22", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-22", { visibility: "visible" }, 22.936);
+      tl.fromTo("#cg-22", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 22.936);
+      tl.to("#cw-22-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 22.966);
+      tl.to("#cw-22-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 23.336);
+      tl.to("#cw-22-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 23.336);
+      tl.to("#cw-22-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 23.696);
+      tl.to("#cw-22-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 23.696);
+      tl.to("#cw-22-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 23.866);
+      tl.to("#cg-22", { opacity: 0, duration: 0.09, ease: "power2.in" }, 23.806);
+      tl.set("#cg-22", { opacity: 0, visibility: "hidden" }, 23.906);
+      tl.set("#cg-23", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-23", { visibility: "visible" }, 23.906);
+      tl.fromTo("#cg-23", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 23.906);
+      tl.to("#cw-23-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 23.936);
+      tl.to("#cw-23-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 24.225);
+      tl.to("#cw-23-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 24.225);
+      tl.to("#cw-23-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 24.605);
+      tl.to("#cw-23-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 24.605);
+      tl.to("#cw-23-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 25.015);
+      tl.to("#cg-23", { opacity: 0, duration: 0.09, ease: "power2.in" }, 24.955);
+      tl.set("#cg-23", { opacity: 0, visibility: "hidden" }, 25.055);
+      tl.set("#cg-24", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-24", { visibility: "visible" }, 25.055);
+      tl.fromTo("#cg-24", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 25.055);
+      tl.to("#cw-24-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 25.085);
+      tl.to("#cw-24-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 25.385);
+      tl.to("#cw-24-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 25.385);
+      tl.to("#cw-24-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 25.565);
+      tl.to("#cw-24-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 25.565);
+      tl.to("#cw-24-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 25.985);
+      tl.to("#cg-24", { opacity: 0, duration: 0.09, ease: "power2.in" }, 25.959);
+      tl.set("#cg-24", { opacity: 0, visibility: "hidden" }, 26.059);
+      tl.set("#cg-25", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-25", { visibility: "visible" }, 26.059);
+      tl.fromTo("#cg-25", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 26.059);
+      tl.to("#cw-25-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 26.089);
+      tl.to("#cw-25-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 26.518);
+      tl.to("#cw-25-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 26.518);
+      tl.to("#cw-25-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 26.678);
+      tl.to("#cw-25-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 26.678);
+      tl.to("#cw-25-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 27.065);
+      tl.to("#cg-25", { opacity: 0, duration: 0.09, ease: "power2.in" }, 27.005);
+      tl.set("#cg-25", { opacity: 0, visibility: "hidden" }, 27.105);
+      tl.set("#cg-26", { opacity: 0, visibility: "hidden" }, 0);
+      tl.set("#cg-26", { visibility: "visible" }, 27.105);
+      tl.fromTo("#cg-26", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 27.105);
+      tl.to("#cw-26-0", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 27.135);
+      tl.to("#cw-26-0", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 27.495);
+      tl.to("#cw-26-1", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 27.495);
+      tl.to("#cw-26-1", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 27.895);
+      tl.to("#cw-26-2", { color: "#22D3EE", scale: 1.04, duration: 0.045, ease: "power2.out" }, 27.895);
+      tl.to("#cw-26-2", { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, 28.175);
+      tl.to("#cg-26", { opacity: 0, duration: 0.09, ease: "power2.in" }, 28.355);
+      tl.set("#cg-26", { opacity: 0, visibility: "hidden" }, 28.455);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

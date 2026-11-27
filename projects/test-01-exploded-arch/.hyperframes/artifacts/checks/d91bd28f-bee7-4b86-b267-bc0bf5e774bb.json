@@ -1,0 +1,376 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 419 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/pawanuniyara/Desktop/AI-Video-Editor/projects/test-01-exploded-arch/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"hud-overlay\"> is a timeline element that contains nested <div id=\"header-block\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#hud-overlay",
+        "dataAttributes": {},
+        "sourceFile": "/Users/pawanuniyara/Desktop/AI-Video-Editor/projects/test-01-exploded-arch/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"hud-overlay\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "canvas_content_at_edge",
+        "severity": "warning",
+        "time": 0.278,
+        "selector": "#gl-canvas",
+        "message": "Canvas content touches the frame edge (bottom).",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "containerSelector": "#root",
+        "fixHint": "Keep drawn text inside the visible part of the canvas, or mark intentional full-bleed art with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "dataAttributes": {
+          "data-start": "0",
+          "data-duration": "5",
+          "data-track-index": "0",
+          "data-engine": "three.js r184"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "firstSeen": 0.278,
+        "lastSeen": 4.167,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          0.278,
+          1.389,
+          2.5,
+          4.167
+        ]
+      }
+    ],
+    "duration": 5,
+    "samples": [
+      0.278,
+      0.833,
+      1.389,
+      1.944,
+      2.5,
+      3.056,
+      3.611,
+      4.167,
+      4.722
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 1,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.278,
+      1.389,
+      2.5,
+      3.611,
+      4.722
+    ],
+    "checked": 72,
+    "passed": 72
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 19 text elements stay under it for 0.5 s or more, the smallest \"TLS 1.3 · 4ms\" at 15 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "TLS 1.3 · 4ms",
+        "selector": "#card-0 > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1576.36,
+          "y": 187.5,
+          "width": 117,
+          "height": 20
+        },
+        "time": 1.375,
+        "times": [
+          0,
+          0,
+          0.375,
+          1.375,
+          1.375,
+          1.375,
+          1.375,
+          1.625,
+          1.625,
+          1.625,
+          1.625,
+          1.875,
+          1.875,
+          1.875,
+          1.875,
+          2,
+          2,
+          2,
+          2
+        ],
+        "fontPx": 15,
+        "floorPx": 28,
+        "seconds": 3.625,
+        "elements": [
+          {
+            "selector": "#card-0 > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "TLS 1.3 · 4ms",
+            "fontPx": 15,
+            "time": 1.375,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#card-1 > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "gRPC · 99.98%",
+            "fontPx": 15,
+            "time": 1.625,
+            "seconds": 3.375
+          },
+          {
+            "selector": "#card-2 > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "FP8 · 142 tok/s",
+            "fontPx": 15,
+            "time": 1.875,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#card-3 > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "HNSW · 1536d",
+            "fontPx": 15,
+            "time": 2,
+            "seconds": 3
+          },
+          {
+            "selector": "#card-0 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "L1 // CLIENT EDGE",
+            "fontPx": 16,
+            "time": 1.375,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#card-0 > div:nth-of-type(3)",
+            "text": "Streaming WebSocket & token router",
+            "fontPx": 16,
+            "time": 1.375,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#card-1 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "L2 // API GATEWAY",
+            "fontPx": 16,
+            "time": 1.625,
+            "seconds": 3.375
+          },
+          {
+            "selector": "#card-1 > div:nth-of-type(3)",
+            "text": "Rate limiting, schema guard & routing",
+            "fontPx": 16,
+            "time": 1.625,
+            "seconds": 3.375
+          },
+          {
+            "selector": "#card-2 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "L3 // AI INFERENCE",
+            "fontPx": 16,
+            "time": 1.875,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#card-2 > div:nth-of-type(3)",
+            "text": "Batched KV-cache & shader dispatch",
+            "fontPx": 16,
+            "time": 1.875,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#card-3 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "L4 // VECTOR STORE",
+            "fontPx": 16,
+            "time": 2,
+            "seconds": 3
+          },
+          {
+            "selector": "#card-3 > div:nth-of-type(3)",
+            "text": "Hybrid sparse-dense index shard",
+            "fontPx": 16,
+            "time": 2,
+            "seconds": 3
+          },
+          {
+            "selector": "#telemetry-text",
+            "text": "FLOW: 2.4 GB/S · 4 LAYERS",
+            "fontPx": 18,
+            "time": 0.375,
+            "seconds": 4.625
+          },
+          {
+            "selector": "#eyebrow",
+            "text": "01 // EXPLODED STACK ARCHITECTURE",
+            "fontPx": 20,
+            "time": 0,
+            "seconds": 5
+          },
+          {
+            "selector": "#card-0 > div:nth-of-type(2)",
+            "text": "Edge Ingress",
+            "fontPx": 24,
+            "time": 1.375,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#card-1 > div:nth-of-type(2)",
+            "text": "Policy & Auth Mesh",
+            "fontPx": 24,
+            "time": 1.625,
+            "seconds": 3.375
+          },
+          {
+            "selector": "#card-2 > div:nth-of-type(2)",
+            "text": "Tensor Compute Core",
+            "fontPx": 24,
+            "time": 1.875,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#card-3 > div:nth-of-type(2)",
+            "text": "Embedding Memory",
+            "fontPx": 24,
+            "time": 2,
+            "seconds": 3
+          },
+          {
+            "selector": "#subtitle",
+            "text": "WebGL2 · UnrealBloomPass · Custom GLSL Packet Shaders",
+            "fontPx": 26,
+            "time": 0,
+            "seconds": 5
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 40
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

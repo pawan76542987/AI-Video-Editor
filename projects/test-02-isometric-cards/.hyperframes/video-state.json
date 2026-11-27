@@ -1,0 +1,350 @@
+{
+  "version": 1,
+  "historyId": "ab7a4510-0bf7-42ed-8013-15a5cf030b09",
+  "currentRevision": "4968d8ec-7b31-4644-8839-b778c030a511",
+  "pendingChanges": false,
+  "files": {
+    "assets/fonts/Inter-400.woff2": {
+      "hash": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/31/3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    "assets/fonts/Inter-500.woff2": {
+      "hash": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/31/3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    "assets/fonts/Inter-600.woff2": {
+      "hash": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/31/3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    "assets/fonts/Inter-700.woff2": {
+      "hash": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/31/3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    "assets/fonts/Inter.css": {
+      "hash": "bc53d742cf6df160bc003a079750ed49844cc7c87c0a7186931f90d6a593ba67",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/bc/bc53d742cf6df160bc003a079750ed49844cc7c87c0a7186931f90d6a593ba67"
+    },
+    "assets/fonts/JetBrains-Mono-400.woff2": {
+      "hash": "83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/83/83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be"
+    },
+    "assets/fonts/JetBrains-Mono-500.woff2": {
+      "hash": "83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/83/83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be"
+    },
+    "assets/fonts/JetBrains-Mono-600.woff2": {
+      "hash": "83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/83/83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be"
+    },
+    "assets/fonts/JetBrains-Mono-700.woff2": {
+      "hash": "83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/83/83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be"
+    },
+    "assets/fonts/JetBrains-Mono.css": {
+      "hash": "ffc844d8430c9c9f83802e897bc1ffde7c7e3c994be078bc9134b33a5b2e69d1",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/ff/ffc844d8430c9c9f83802e897bc1ffde7c7e3c994be078bc9134b33a5b2e69d1"
+    },
+    "assets/fonts/Space-Grotesk-600.woff2": {
+      "hash": "0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/06/0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d"
+    },
+    "assets/fonts/Space-Grotesk-700.woff2": {
+      "hash": "0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/06/0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d"
+    },
+    "assets/fonts/Space-Grotesk.css": {
+      "hash": "2fa0719d73c89b03640c39da4facad9237ea015e12aadf8c1dddf5ff12a44768",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/2f/2fa0719d73c89b03640c39da4facad9237ea015e12aadf8c1dddf5ff12a44768"
+    },
+    "assets/fonts/brand-fonts.css": {
+      "hash": "f41e927a5ebb9b0cb7176cacb7d858710a38fcf7e09d488609129b808e4ea67d",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/f4/f41e927a5ebb9b0cb7176cacb7d858710a38fcf7e09d488609129b808e4ea67d"
+    },
+    "assets/vendor/MotionPathPlugin.min.js": {
+      "hash": "695284c76e8a558f37ffd45a98ea790ccc6769d636e53a86406e457b248108d4",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/69/695284c76e8a558f37ffd45a98ea790ccc6769d636e53a86406e457b248108d4"
+    },
+    "assets/vendor/dotlottie-web/index.js": {
+      "hash": "1e50bf80381a4fbaf4153d807bff0294c11574db3d62d6e0cf5b0872cba27803",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/1e/1e50bf80381a4fbaf4153d807bff0294c11574db3d62d6e0cf5b0872cba27803"
+    },
+    "assets/vendor/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "assets/vendor/hf-motion-kit.mjs": {
+      "hash": "a9720c9fa6c9ef9e3b0720fc60ff146f353ffd99c3f678807602bb5c56a082d3",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/a9/a9720c9fa6c9ef9e3b0720fc60ff146f353ffd99c3f678807602bb5c56a082d3"
+    },
+    "assets/vendor/hf-shaders.mjs": {
+      "hash": "33a049d3b2f084675d70add078e7a6b2c1bdddaf18d1a2c528927794dbf5c07a",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/33/33a049d3b2f084675d70add078e7a6b2c1bdddaf18d1a2c528927794dbf5c07a"
+    },
+    "assets/vendor/hf-svg-lottie.mjs": {
+      "hash": "e36389df86746ec014045502d6e257a5f1755d0720722cab55a5eb8149c616e3",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/e3/e36389df86746ec014045502d6e257a5f1755d0720722cab55a5eb8149c616e3"
+    },
+    "assets/vendor/lottie.min.js": {
+      "hash": "2eb762973aec914d981f426123040bfac9d26217239605e225ddc7cee17618ac",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/2e/2eb762973aec914d981f426123040bfac9d26217239605e225ddc7cee17618ac"
+    },
+    "assets/vendor/lottie_light.min.js": {
+      "hash": "9588432bec30c8ef8200bac4a67d8aaad881047bc2a6c9fa624d90ec96402410",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/95/9588432bec30c8ef8200bac4a67d8aaad881047bc2a6c9fa624d90ec96402410"
+    },
+    "assets/vendor/three-kit.mjs": {
+      "hash": "4bc72d352476eedf76e519f5f85bf758c9312e754ea9ab1b4476adc93d7d99ed",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/4b/4bc72d352476eedf76e519f5f85bf758c9312e754ea9ab1b4476adc93d7d99ed"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/35/35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "69bb0ad6ef12219c9425227115115c377b0ea5b759e8e3c6ee071eb180480c9a",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/69/69bb0ad6ef12219c9425227115115c377b0ea5b759e8e3c6ee071eb180480c9a"
+    },
+    "package.json": {
+      "hash": "4c5393af61634b7ac17a8b98b65a199bcd258b15a4989e2213219d7f50cb686b",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/4c/4c5393af61634b7ac17a8b98b65a199bcd258b15a4989e2213219d7f50cb686b"
+    },
+    "assets/vendor/dotlottie-web/dotlottie-player.wasm": {
+      "hash": "92822207905406eee4f0785e8d4a99a504a24db6f658abfaec074a9420471b25",
+      "content": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/92/92822207905406eee4f0785e8d4a99a504a24db6f658abfaec074a9420471b25"
+    }
+  },
+  "revisions": {
+    "5713fb34-68af-4c17-9c5f-234581b352e4": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1795808558012,
+      "endedAt": 1795808558013,
+      "files": {
+        "index.html": {
+          "before": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/5b/5be4faa64cb2c8038937c67eb464ce343e480a506b70cbc1a9a307b6b182bd4f",
+          "after": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/29/29c3e8c8b2542851733755d946119260ece82fa9b8ee36eebfa52efc31b84a60"
+        }
+      }
+    },
+    "4968d8ec-7b31-4644-8839-b778c030a511": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1795808684736,
+      "endedAt": 1795808684737,
+      "files": {
+        "index.html": {
+          "before": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/29/29c3e8c8b2542851733755d946119260ece82fa9b8ee36eebfa52efc31b84a60",
+          "after": "/Users/pawanuniyara/.cache/hyperframes/history/ab7a4510-0bf7-42ed-8013-15a5cf030b09/blobs/69/69bb0ad6ef12219c9425227115115c377b0ea5b759e8e3c6ee071eb180480c9a"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "4968d8ec-7b31-4644-8839-b778c030a511",
+      "id": "183149e8-1b48-49cd-81f4-60bc4ac82571"
+    },
+    "revisions": {
+      "5713fb34-68af-4c17-9c5f-234581b352e4": [
+        {
+          "id": "9a7fe911-7472-4ee0-a86f-b15dac8003cf",
+          "scope": "project",
+          "report": "/Users/pawanuniyara/Desktop/AI-Video-Editor/projects/test-02-isometric-cards/.hyperframes/artifacts/checks/9a7fe911-7472-4ee0-a86f-b15dac8003cf.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1795808560759,
+          "contentHash": "aa709de0506552d872326a8fc4ee31c0dfa84ddc4c6cb1e58bb4f378a6fc4f79",
+          "revision": "5713fb34-68af-4c17-9c5f-234581b352e4",
+          "inputFingerprint": "3929280467cc99de66180040629677adde0734158e1d543636b96769ea125edd",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "4968d8ec-7b31-4644-8839-b778c030a511": [
+        {
+          "id": "183149e8-1b48-49cd-81f4-60bc4ac82571",
+          "scope": "project",
+          "report": "/Users/pawanuniyara/Desktop/AI-Video-Editor/projects/test-02-isometric-cards/.hyperframes/artifacts/checks/183149e8-1b48-49cd-81f4-60bc4ac82571.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1795808687843,
+          "contentHash": "aa709de0506552d872326a8fc4ee31c0dfa84ddc4c6cb1e58bb4f378a6fc4f79",
+          "revision": "4968d8ec-7b31-4644-8839-b778c030a511",
+          "inputFingerprint": "2002983dddc9ea11ce4236ce5cc645dd1102901b5c843ccc962e9915204758d8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "24541795-6063-4368-824d-1077298be057",
+        "scope": "project",
+        "report": "/Users/pawanuniyara/Desktop/AI-Video-Editor/projects/test-02-isometric-cards/.hyperframes/artifacts/checks/24541795-6063-4368-824d-1077298be057.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1795808277273,
+        "contentHash": "abfdcd7d69b6a1a8270d97670b47a65d1ba62e7b14ef1211a1c4ccdf33eed936",
+        "revision": null,
+        "inputFingerprint": "fcdcd4e37d5d0e1a16ed0eb02f2b16163483d415052cb5f5a426718675dd79de",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "4968d8ec-7b31-4644-8839-b778c030a511",
+      "id": "a007577d-c342-4b17-9270-35a0a5c8a5cf-2"
+    },
+    "revisions": {
+      "5713fb34-68af-4c17-9c5f-234581b352e4": [],
+      "4968d8ec-7b31-4644-8839-b778c030a511": [
+        {
+          "scope": "full",
+          "id": "a007577d-c342-4b17-9270-35a0a5c8a5cf-0",
+          "image": "/Users/pawanuniyara/Desktop/AI-Video-Editor/projects/test-02-isometric-cards/.hyperframes/artifacts/snapshots/f96e3eb7-0881-4115-b743-9fbd989cf1d0/frame-00-at-3s.png",
+          "time": 3,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795808690738,
+          "contentHash": "f7c0ae58c1050f06b42bdee327bb2958e0917e1fb854ac7a322c478d34a236b6",
+          "revision": "4968d8ec-7b31-4644-8839-b778c030a511",
+          "inputFingerprint": "08b0c21fa6a066814a090968ee37d222202f498b820f3516477146c16358a30c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "a007577d-c342-4b17-9270-35a0a5c8a5cf-1",
+          "image": "/Users/pawanuniyara/Desktop/AI-Video-Editor/projects/test-02-isometric-cards/.hyperframes/artifacts/snapshots/f96e3eb7-0881-4115-b743-9fbd989cf1d0/frame-01-at-0.5s.png",
+          "time": 0.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795808690739,
+          "contentHash": "5088329e9b64a9f5217c51b0cc6df136ddadc359479bcc94857515abd66bd9a0",
+          "revision": "4968d8ec-7b31-4644-8839-b778c030a511",
+          "inputFingerprint": "08b0c21fa6a066814a090968ee37d222202f498b820f3516477146c16358a30c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "a007577d-c342-4b17-9270-35a0a5c8a5cf-2",
+          "image": "/Users/pawanuniyara/Desktop/AI-Video-Editor/projects/test-02-isometric-cards/.hyperframes/artifacts/snapshots/f96e3eb7-0881-4115-b743-9fbd989cf1d0/frame-02-at-3s.png",
+          "time": 3,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1795808690739,
+          "contentHash": "f7c0ae58c1050f06b42bdee327bb2958e0917e1fb854ac7a322c478d34a236b6",
+          "revision": "4968d8ec-7b31-4644-8839-b778c030a511",
+          "inputFingerprint": "08b0c21fa6a066814a090968ee37d222202f498b820f3516477146c16358a30c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "75b0a035-dc1d-4c13-8230-1911bee5d325",
+      "completedAt": 1795808704182,
+      "output": "/Users/pawanuniyara/Desktop/AI-Video-Editor/projects/test-02-isometric-cards/renders/test-02-isometric-cards.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

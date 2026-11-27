@@ -1,0 +1,170 @@
+<template>
+  <style>
+    :root {
+      --bg-canvas: #09090B;
+      --bg-surface: #18181B;
+      --border-hairline: #27272A;
+      --accent-indigo: #6366F1;
+      --accent-cyan: #22D3EE;
+      --text-primary: #F4F4F5;
+      --text-secondary: #A1A1AA;
+      --font-sans: "Inter", sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #backdrop {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 28% 25%, rgba(99, 102, 241, 0.24), transparent 46%),
+        radial-gradient(circle at 74% 72%, rgba(34, 211, 238, 0.16), transparent 42%),
+        var(--bg-canvas);
+    }
+
+    #grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(39, 39, 42, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(39, 39, 42, 0.35) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    #card-wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    #card {
+      width: 1220px;
+      padding: 64px 72px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 24px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(99, 102, 241, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    #eyebrow {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--accent-cyan);
+    }
+
+    #headline {
+      font-family: var(--font-sans);
+      font-size: 80px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      color: var(--text-primary);
+    }
+
+    #subline {
+      font-family: var(--font-sans);
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--text-secondary);
+    }
+
+    #progress-track {
+      margin-top: 8px;
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: #111114;
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+    }
+
+    #progress-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      transform-origin: left center;
+      background: linear-gradient(90deg, var(--accent-indigo) 0%, var(--accent-cyan) 100%);
+    }
+
+    #metrics {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 28px;
+      color: var(--text-secondary);
+    }
+
+    #status-pill {
+      color: #10B981;
+      font-weight: 600;
+    }
+  </style>
+
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <div id="backdrop" data-layout-ignore="true"></div>
+    <div id="grid" data-layout-ignore="true"></div>
+
+    <div id="card-wrap" class="clip" data-start="0" data-duration="5" data-track-index="0">
+      <div id="card">
+        <div id="eyebrow">01 // HYPERFRAMES LOCAL RENDER TEST</div>
+        <h1 id="headline">Render Pipeline Verified</h1>
+        <p id="subline">Deterministic HTML, GSAP timeline, headless Chrome, and FFmpeg 9.1.</p>
+        <div id="progress-track">
+          <div id="progress-fill"></div>
+        </div>
+        <div id="metrics">
+          <span>1920x1080 · 5.00s · #6366F1 / #22D3EE</span>
+          <span id="status-pill">VERIFIED</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#card",
+      { opacity: 0.92, scale: 0.97 },
+      { opacity: 1, scale: 1, duration: 0.45, ease: "power4.out" },
+      0,
+    );
+
+    tl.fromTo(
+      "#headline",
+      { opacity: 0.85, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power4.out" },
+      0,
+    );
+
+    tl.fromTo(
+      "#progress-fill",
+      { scaleX: 0.04 },
+      { scaleX: 1, duration: 4.1, ease: "power2.inOut" },
+      0.2,
+    );
+
+    tl.fromTo(
+      "#card",
+      { opacity: 1, scale: 1 },
+      { opacity: 0, scale: 0.98, duration: 0.3, ease: "power3.in", immediateRender: false },
+      4.65,
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["intro"] = tl;
+  </script>
+</template>

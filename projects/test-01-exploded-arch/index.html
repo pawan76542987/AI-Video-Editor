@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Test 01 — 3D Exploded Technology Architecture</title>
+    <link rel="stylesheet" href="assets/fonts/brand-fonts.css" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #09090b;
+        color: #f4f4f5;
+        font-family: "Inter", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #09090b;
+      }
+      #gl-canvas {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        display: block;
+      }
+      #hud-overlay {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      #header-block {
+        position: absolute;
+        left: 96px;
+        top: 56px;
+        max-width: 780px;
+      }
+      #eyebrow {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: #22d3ee;
+        margin-bottom: 10px;
+      }
+      #title {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 56px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.06;
+        color: #f4f4f5;
+      }
+      #subtitle {
+        margin-top: 10px;
+        font-family: "Inter", sans-serif;
+        font-size: 26px;
+        font-weight: 400;
+        color: #d4d4d8;
+      }
+      #telemetry-pill {
+        position: absolute;
+        right: 112px;
+        top: 86px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 22px;
+        border-radius: 12px;
+        background: rgba(24, 24, 27, 0.88);
+        border: 1px solid #27272a;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        color: #f4f4f5;
+      }
+      #telemetry-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #22d3ee;
+        box-shadow: 0 0 12px #22d3ee;
+      }
+      #leaders-svg {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+      .leader-line {
+        fill: none;
+        stroke: #6366f1;
+        stroke-width: 2;
+        opacity: 0;
+      }
+      .leader-dot {
+        fill: #22d3ee;
+        opacity: 0;
+      }
+      .layer-card {
+        position: absolute;
+        width: 410px;
+        padding: 16px 22px;
+        border-radius: 12px;
+        background: rgba(24, 24, 27, 0.9);
+        border: 1px solid #27272a;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+        opacity: 0;
+      }
+      .layer-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+      }
+      .layer-idx {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 16px;
+        font-weight: 600;
+        color: #22d3ee;
+        letter-spacing: 0.06em;
+      }
+      .layer-metric {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 15px;
+        color: #10b981;
+      }
+      .layer-name {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: #f4f4f5;
+      }
+      .layer-desc {
+        margin-top: 3px;
+        font-family: "Inter", sans-serif;
+        font-size: 16px;
+        color: #a1a1aa;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="5"
+      data-fps="60"
+      data-width="1920"
+      data-height="1080"
+    >
+      <canvas
+        id="gl-canvas"
+        class="clip"
+        data-start="0"
+        data-duration="5"
+        data-track-index="0"
+      ></canvas>
+
+      <div id="hud-overlay" class="clip" data-start="0" data-duration="5" data-track-index="1">
+        <div id="header-block">
+          <div id="eyebrow">01 // EXPLODED STACK ARCHITECTURE</div>
+          <h1 id="title">3D System Data Flow</h1>
+          <p id="subtitle">WebGL2 · UnrealBloomPass · Custom GLSL Packet Shaders</p>
+        </div>
+
+        <div id="telemetry-pill">
+          <span id="telemetry-dot"></span>
+          <span id="telemetry-text">FLOW: 2.4 GB/S · 4 LAYERS</span>
+        </div>
+
+        <svg id="leaders-svg" viewBox="0 0 1920 1080" aria-hidden="true">
+          <path id="ldr-0" class="leader-line" d="M 1030 290 L 1160 220 L 1290 220" />
+          <circle id="dot-0" class="leader-dot" cx="1030" cy="290" r="5" />
+          <path id="ldr-1" class="leader-line" d="M 1055 445 L 1180 410 L 1290 410" />
+          <circle id="dot-1" class="leader-dot" cx="1055" cy="445" r="5" />
+          <path id="ldr-2" class="leader-line" d="M 1055 615 L 1180 600 L 1290 600" />
+          <circle id="dot-2" class="leader-dot" cx="1055" cy="615" r="5" />
+          <path id="ldr-3" class="leader-line" d="M 1030 770 L 1160 790 L 1290 790" />
+          <circle id="dot-3" class="leader-dot" cx="1030" cy="770" r="5" />
+        </svg>
+
+        <div id="card-0" class="layer-card" style="left: 1298px; top: 170px">
+          <div class="layer-card-top">
+            <span class="layer-idx">L1 // CLIENT EDGE</span>
+            <span class="layer-metric">TLS 1.3 · 4ms</span>
+          </div>
+          <div class="layer-name">Edge Ingress</div>
+          <div class="layer-desc">Streaming WebSocket &amp; token router</div>
+        </div>
+
+        <div id="card-1" class="layer-card" style="left: 1298px; top: 360px">
+          <div class="layer-card-top">
+            <span class="layer-idx">L2 // API GATEWAY</span>
+            <span class="layer-metric">gRPC · 99.98%</span>
+          </div>
+          <div class="layer-name">Policy &amp; Auth Mesh</div>
+          <div class="layer-desc">Rate limiting, schema guard &amp; routing</div>
+        </div>
+
+        <div id="card-2" class="layer-card" style="left: 1298px; top: 550px">
+          <div class="layer-card-top">
+            <span class="layer-idx">L3 // AI INFERENCE</span>
+            <span class="layer-metric">FP8 · 142 tok/s</span>
+          </div>
+          <div class="layer-name">Tensor Compute Core</div>
+          <div class="layer-desc">Batched KV-cache &amp; shader dispatch</div>
+        </div>
+
+        <div id="card-3" class="layer-card" style="left: 1298px; top: 740px">
+          <div class="layer-card-top">
+            <span class="layer-idx">L4 // VECTOR STORE</span>
+            <span class="layer-metric">HNSW · 1536d</span>
+          </div>
+          <div class="layer-name">Embedding Memory</div>
+          <div class="layer-desc">Hybrid sparse-dense index shard</div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import {
+        THREE,
+        RoundedBoxGeometry,
+        EffectComposer,
+        RenderPass,
+        UnrealBloomPass,
+        OutputPass,
+      } from "./assets/vendor/three-kit.mjs";
+      import {
+        createThreeStage,
+        easeOutExpo,
+        easeInOutCubic,
+        smoothstep,
+      } from "./assets/vendor/hf-motion-kit.mjs";
+      import {
+        createDataFlowShaderMaterial,
+        createTechGridShaderMaterial,
+        createFresnelGlassMaterial,
+      } from "./assets/vendor/hf-shaders.mjs";
+
+      const tl = gsap.timeline({ paused: true });
+
+      // HUD GSAP choreography (deterministic, fromTo only)
+      tl.fromTo(
+        "#header-block",
+        { opacity: 0.72, y: 12 },
+        { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" },
+        0.0,
+      );
+      tl.fromTo(
+        "#telemetry-pill",
+        { opacity: 0, y: -12 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" },
+        0.2,
+      );
+
+      for (let i = 0; i < 4; i++) {
+        const at = 1.15 + i * 0.22;
+        tl.fromTo(
+          `#dot-${i}`,
+          { opacity: 0, scale: 0.4 },
+          { opacity: 1, scale: 1, duration: 0.25, ease: "power3.out" },
+          at,
+        );
+        tl.fromTo(
+          `#ldr-${i}`,
+          { opacity: 0, strokeDasharray: "400", strokeDashoffset: 400 },
+          { opacity: 0.9, strokeDashoffset: 0, duration: 0.45, ease: "power3.out" },
+          at + 0.05,
+        );
+        tl.fromTo(
+          `#card-${i}`,
+          { opacity: 0, x: 28 },
+          { opacity: 1, x: 0, duration: 0.45, ease: "power4.out" },
+          at + 0.12,
+        );
+      }
+
+      const canvas = document.getElementById("gl-canvas");
+      const camera = new THREE.PerspectiveCamera(34, 1920 / 1080, 0.1, 100);
+      camera.position.set(6.4, 4.6, 8.8);
+      camera.lookAt(1.35, 0.2, 0);
+
+      const LAYERS = [
+        { name: "EDGE", color: 0x22d3ee, accent: 0x6366f1, yStacked: 0.36, yExploded: 1.75 },
+        { name: "GATEWAY", color: 0x818cf8, accent: 0x22d3ee, yStacked: 0.12, yExploded: 0.45 },
+        { name: "INFERENCE", color: 0x6366f1, accent: 0x22d3ee, yStacked: -0.12, yExploded: -0.85 },
+        { name: "VECTOR DB", color: 0x10b981, accent: 0x22d3ee, yStacked: -0.36, yExploded: -2.15 },
+      ];
+
+      function makePlateTexture(label, sub, hexColor) {
+        const c = document.createElement("canvas");
+        c.width = 768;
+        c.height = 768;
+        const g = c.getContext("2d");
+        g.fillStyle = "#111114";
+        g.fillRect(0, 0, 768, 768);
+
+        // Subtle inner circuit grid
+        g.strokeStyle = "rgba(99, 102, 241, 0.16)";
+        g.lineWidth = 2;
+        for (let k = 64; k < 768; k += 64) {
+          g.beginPath();
+          g.moveTo(k, 32);
+          g.lineTo(k, 736);
+          g.stroke();
+          g.beginPath();
+          g.moveTo(32, k);
+          g.lineTo(736, k);
+          g.stroke();
+        }
+
+        // Crisp accent frame
+        g.strokeStyle = hexColor;
+        g.lineWidth = 6;
+        g.strokeRect(36, 36, 696, 696);
+
+        // Glowing corner nodes
+        g.fillStyle = hexColor;
+        for (const [cx, cy] of [
+          [64, 64],
+          [704, 64],
+          [64, 704],
+          [704, 704],
+        ]) {
+          g.beginPath();
+          g.arc(cx, cy, 10, 0, Math.PI * 2);
+          g.fill();
+        }
+
+        g.fillStyle = "#F4F4F5";
+        g.font = '700 66px "Space Grotesk", sans-serif';
+        g.fillText(label, 78, 375);
+
+        g.fillStyle = hexColor;
+        g.font = '600 32px "JetBrains Mono", monospace';
+        g.fillText(sub, 78, 435);
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 4;
+        return tex;
+      }
+
+      createThreeStage(
+        THREE,
+        { EffectComposer, RenderPass, UnrealBloomPass, OutputPass },
+        {
+          canvas,
+          width: 1920,
+          height: 1080,
+          readyKey: "main",
+          clearColor: 0x09090b,
+          exposure: 1.15,
+          bloom: { strength: 0.55, radius: 0.42, threshold: 0.62 },
+          camera,
+          seed: 2026,
+          duration: 5,
+          timeline: tl,
+          buildScene: ({ scene }) => {
+            const keyLight = new THREE.DirectionalLight(0xf4f4f5, 2.2);
+            keyLight.position.set(5, 9, 6);
+            scene.add(keyLight);
+
+            const rimLight = new THREE.DirectionalLight(0x22d3ee, 1.8);
+            rimLight.position.set(-7, 4, -5);
+            scene.add(rimLight);
+
+            const indigoFill = new THREE.PointLight(0x6366f1, 14, 18);
+            indigoFill.position.set(-3, 2, 4);
+            scene.add(indigoFill);
+
+            scene.add(new THREE.AmbientLight(0x818cf8, 0.55));
+
+            // Precision GLSL floor grid
+            const gridMat = createTechGridShaderMaterial(THREE, {
+              gridScale: 1.2,
+              fadeRadius: 12.0,
+            });
+            const floor = new THREE.Mesh(new THREE.PlaneGeometry(36, 36), gridMat);
+            floor.rotation.x = -Math.PI / 2;
+            floor.position.set(-0.2, -3.2, 0);
+            scene.add(floor);
+
+            const stackGroup = new THREE.Group();
+            stackGroup.position.set(-0.55, -0.32, 0);
+            scene.add(stackGroup);
+
+            const plateGeo = new RoundedBoxGeometry(3.2, 0.24, 3.2, 4, 0.06);
+            const rimGeo = new THREE.BoxGeometry(3.26, 0.05, 3.26);
+
+            const layerMeshes = LAYERS.map((cfg, idx) => {
+              const group = new THREE.Group();
+              const hexStr = "#" + cfg.color.toString(16).padStart(6, "0");
+              const topTex = makePlateTexture(cfg.name, `0${idx + 1} // ACTIVE`, hexStr);
+
+              const sideMat = new THREE.MeshStandardMaterial({
+                color: 0x18181b,
+                metalness: 0.55,
+                roughness: 0.48,
+              });
+              const topMat = new THREE.MeshStandardMaterial({
+                map: topTex,
+                metalness: 0.25,
+                roughness: 0.45,
+                emissive: new THREE.Color(cfg.color),
+                emissiveIntensity: 0.14,
+              });
+
+              const plate = new THREE.Mesh(plateGeo, [
+                sideMat,
+                sideMat,
+                topMat,
+                sideMat,
+                sideMat,
+                sideMat,
+              ]);
+              group.add(plate);
+
+              const glowGlass = createFresnelGlassMaterial(THREE, {
+                baseColor: 0x111114,
+                rimColor: cfg.accent,
+                signalColor: cfg.color,
+                opacity: 0.35,
+                rimPower: 2.2,
+              });
+              const edgeRing = new THREE.Mesh(rimGeo, glowGlass);
+              edgeRing.position.y = 0.02;
+              group.add(edgeRing);
+
+              // Glowing corner emitter beacons
+              const beaconMat = new THREE.MeshBasicMaterial({
+                color: cfg.color,
+                toneMapped: false,
+              });
+              const beaconGeo = new THREE.SphereGeometry(0.065, 16, 16);
+              for (const [bx, bz] of [
+                [-1.35, -1.35],
+                [1.35, -1.35],
+                [-1.35, 1.35],
+                [1.35, 1.35],
+              ]) {
+                const b = new THREE.Mesh(beaconGeo, beaconMat);
+                b.position.set(bx, 0.14, bz);
+                group.add(b);
+              }
+
+              group.position.y = cfg.yStacked;
+              stackGroup.add(group);
+              return { group, glowGlass, cfg };
+            });
+
+            // 3D Glowing Data Flow Conduits (Custom Shader Tubes)
+            const conduitSpecs = [
+              { x: -1.1, z: -1.1, speed: 0.85, phase: 0.0, color: 0x22d3ee },
+              { x: 1.1, z: -1.1, speed: 0.95, phase: 0.33, color: 0x6366f1 },
+              { x: -1.1, z: 1.1, speed: 0.78, phase: 0.66, color: 0x22d3ee },
+              { x: 1.1, z: 1.1, speed: 1.05, phase: 0.18, color: 0x10b981 },
+              { x: 0.0, z: 0.0, speed: 1.25, phase: 0.5, color: 0x22d3ee },
+            ];
+
+            const conduits = conduitSpecs.map((spec, idx) => {
+              const curve = new THREE.CatmullRomCurve3([
+                new THREE.Vector3(spec.x, -2.15, spec.z),
+                new THREE.Vector3(spec.x * 0.92, -0.85, spec.z * 0.92),
+                new THREE.Vector3(spec.x * 1.04, 0.45, spec.z * 1.04),
+                new THREE.Vector3(spec.x, 1.75, spec.z),
+              ]);
+              const tubeGeo = new THREE.TubeGeometry(curve, 64, idx === 4 ? 0.055 : 0.032, 12, false);
+              const flowMat = createDataFlowShaderMaterial(THREE, {
+                pulseColor: spec.color,
+                accentColor: 0x6366f1,
+                speed: spec.speed,
+                pulseCount: idx === 4 ? 4.0 : 3.0,
+                pulseWidth: 0.14,
+                baseOpacity: 0.18,
+                glowIntensity: 2.8,
+                phaseOffset: spec.phase,
+              });
+              const mesh = new THREE.Mesh(tubeGeo, flowMat);
+              stackGroup.add(mesh);
+              return { mesh, flowMat, curve };
+            });
+
+            // Orbiting glowing data packets (Instanced-like crisp spheres synced to time)
+            const packetGeo = new THREE.SphereGeometry(0.085, 16, 16);
+            const packetMat = new THREE.MeshBasicMaterial({
+              color: 0x22d3ee,
+              toneMapped: false,
+            });
+            const packets = conduits.map((c, idx) => {
+              const m = new THREE.Mesh(packetGeo, packetMat);
+              stackGroup.add(m);
+              return { mesh: m, curve: c.curve, speed: 0.42 + idx * 0.08, offset: idx * 0.21 };
+            });
+
+            return function poseAt(t) {
+              const explodeProgress = easeOutExpo(smoothstep(0.25, 1.85, t));
+              const flowReveal = smoothstep(0.6, 1.35, t);
+              const camOrbit = easeInOutCubic(smoothstep(0.0, 5.0, t));
+
+              // Smooth deterministic camera arc
+              const angle = -0.35 + camOrbit * 0.58;
+              const radius = 11.4 - Math.sin(camOrbit * Math.PI) * 0.6;
+              camera.position.set(
+                Math.sin(angle) * radius + 1.1,
+                3.65 + Math.sin(camOrbit * Math.PI) * 0.5,
+                Math.cos(angle) * radius,
+              );
+              camera.lookAt(1.15, -0.1, 0);
+
+              gridMat.uniforms.uTime.value = t;
+
+              layerMeshes.forEach(({ group, glowGlass, cfg }, idx) => {
+                const stagger = easeOutExpo(smoothstep(0.22 + idx * 0.11, 1.55 + idx * 0.11, t));
+                const floatY = Math.sin(t * 1.8 + idx * 1.1) * 0.045 * explodeProgress;
+                group.position.y =
+                  cfg.yStacked + (cfg.yExploded - cfg.yStacked) * stagger + floatY;
+                group.rotation.y = Math.sin(t * 0.7 + idx * 0.35) * 0.06 * explodeProgress;
+                glowGlass.uniforms.uTime.value = t;
+                glowGlass.uniforms.uHighlight.value = 0.25 + 0.55 * explodeProgress;
+              });
+
+              conduits.forEach(({ mesh, flowMat }) => {
+                mesh.visible = flowReveal > 0.01;
+                mesh.scale.y = Math.max(0.001, explodeProgress);
+                flowMat.uniforms.uTime.value = t;
+                flowMat.uniforms.uGlow.value = 2.8 * flowReveal;
+                flowMat.uniforms.uBaseOpacity.value = 0.18 * flowReveal;
+              });
+
+              packets.forEach((p) => {
+                p.mesh.visible = flowReveal > 0.15;
+                const u = (t * p.speed + p.offset) % 1;
+                const pos = p.curve.getPointAt(u);
+                p.mesh.position.set(pos.x, pos.y * explodeProgress, pos.z);
+                const pulseScale = (0.75 + 0.35 * Math.sin(t * 6.0 + p.offset * 10)) * flowReveal;
+                p.mesh.scale.setScalar(pulseScale);
+              });
+            };
+          },
+        },
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

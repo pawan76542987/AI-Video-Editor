@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Test 03 — Animated Technical Workflow Diagram</title>
+    <link rel="stylesheet" href="assets/fonts/brand-fonts.css" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/vendor/MotionPathPlugin.min.js"></script>
+    <script src="assets/vendor/lottie.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #09090b;
+        color: #f4f4f5;
+        font-family: "Inter", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #09090b;
+      }
+      #bg-shader {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        display: block;
+      }
+      #stage {
+        position: absolute;
+        inset: 0;
+      }
+      #header {
+        position: absolute;
+        left: 112px;
+        top: 84px;
+      }
+      #eyebrow {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: #22d3ee;
+        margin-bottom: 10px;
+      }
+      #title {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 56px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.06;
+        color: #f4f4f5;
+      }
+      #subtitle {
+        margin-top: 10px;
+        font-family: "Inter", sans-serif;
+        font-size: 22px;
+        color: #a1a1aa;
+      }
+      #flow-svg {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+      .edge-base {
+        fill: none;
+        stroke: #27272a;
+        stroke-width: 3;
+        opacity: 0;
+      }
+      .edge-active {
+        fill: none;
+        stroke: url(#flowGrad);
+        stroke-width: 4;
+        stroke-linecap: round;
+      }
+      .node-card {
+        position: absolute;
+        width: 320px;
+        padding: 24px 26px;
+        border-radius: 16px;
+        background: rgba(24, 24, 27, 0.94);
+        border: 1.5px solid #27272a;
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+        opacity: 0;
+      }
+      .node-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .node-step {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: #818cf8;
+      }
+      .node-badge {
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: rgba(34, 211, 238, 0.14);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 14px;
+        font-weight: 600;
+        color: #22d3ee;
+      }
+      .node-title {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        color: #f4f4f5;
+        margin-bottom: 6px;
+      }
+      .node-sub {
+        font-family: "Inter", sans-serif;
+        font-size: 17px;
+        line-height: 1.35;
+        color: #a1a1aa;
+      }
+      .node-footer {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid #27272a;
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 16px;
+        color: #a1a1aa;
+      }
+      .node-footer span.ok {
+        color: #10b981;
+      }
+      #lottie-orb {
+        width: 44px;
+        height: 44px;
+        overflow: visible;
+      }
+      #lottie-check {
+        width: 48px;
+        height: 48px;
+        overflow: visible;
+      }
+      #pipeline-footer {
+        position: absolute;
+        left: 112px;
+        bottom: 76px;
+        display: flex;
+        gap: 18px;
+      }
+      .tech-tag {
+        padding: 12px 20px;
+        border-radius: 10px;
+        background: rgba(24, 24, 27, 0.88);
+        border: 1px solid #27272a;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 17px;
+        color: #a1a1aa;
+      }
+      .tech-tag strong {
+        color: #22d3ee;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="5"
+      data-fps="60"
+      data-width="1920"
+      data-height="1080"
+    >
+      <canvas
+        id="bg-shader"
+        class="clip"
+        data-start="0"
+        data-duration="5"
+        data-track-index="0"
+      ></canvas>
+
+      <div id="stage" class="clip" data-start="0" data-duration="5" data-track-index="1">
+        <div id="header">
+          <div id="eyebrow">03 // TECHNICAL PIPELINE WORKFLOW</div>
+          <h1 id="title">Deterministic RAG Execution</h1>
+          <p id="subtitle">Animated SVG Bezier Paths · GSAP MotionPath · Synced Lottie + GLSL</p>
+        </div>
+
+        <svg id="flow-svg" viewBox="0 0 1920 1080" aria-hidden="true">
+          <defs>
+            <linearGradient id="flowGrad" gradientUnits="userSpaceOnUse" x1="432" y1="0" x2="1500" y2="0">
+              <stop offset="0%" stop-color="#6366F1" />
+              <stop offset="100%" stop-color="#22D3EE" />
+            </linearGradient>
+            <filter id="pulseGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Faint guide tracks -->
+          <path id="base-1a" class="edge-base" d="M 432 560 C 510 560, 510 385, 596 385" />
+          <path id="base-1b" class="edge-base" d="M 432 560 C 510 560, 510 735, 596 735" />
+          <path id="base-2a" class="edge-base" d="M 916 385 C 1000 385, 1000 560, 1084 560" />
+          <path id="base-2b" class="edge-base" d="M 916 735 C 1000 735, 1000 560, 1084 560" />
+          <path id="base-3" class="edge-base" d="M 1404 560 L 1500 560" />
+
+          <!-- Animated glowing SVG strokes -->
+          <path id="path-1a" class="edge-active" d="M 432 560 C 510 560, 510 385, 596 385" />
+          <path id="path-1b" class="edge-active" d="M 432 560 C 510 560, 510 735, 596 735" />
+          <path id="path-2a" class="edge-active" d="M 916 385 C 1000 385, 1000 560, 1084 560" />
+          <path id="path-2b" class="edge-active" d="M 916 735 C 1000 735, 1000 560, 1084 560" />
+          <path id="path-3" class="edge-active" d="M 1404 560 L 1500 560" />
+
+          <!-- Traveling MotionPath data packets -->
+          <circle id="pkt-1a" cx="0" cy="0" r="7" fill="#22D3EE" filter="url(#pulseGlow)" opacity="0" />
+          <circle id="pkt-1b" cx="0" cy="0" r="7" fill="#818CF8" filter="url(#pulseGlow)" opacity="0" />
+          <circle id="pkt-2a" cx="0" cy="0" r="7" fill="#22D3EE" filter="url(#pulseGlow)" opacity="0" />
+          <circle id="pkt-2b" cx="0" cy="0" r="7" fill="#818CF8" filter="url(#pulseGlow)" opacity="0" />
+          <circle id="pkt-3" cx="0" cy="0" r="8" fill="#10B981" filter="url(#pulseGlow)" opacity="0" />
+        </svg>
+
+        <!-- Node 01: Ingest -->
+        <div id="node-1" class="node-card" style="left: 112px; top: 455px">
+          <div class="node-top">
+            <span class="node-step">01 // INGEST</span>
+            <span class="node-badge">WEBHOOK</span>
+          </div>
+          <div class="node-title">Document Stream</div>
+          <div class="node-sub">Markdown, AST &amp; schema payload validation</div>
+          <div class="node-footer">
+            <span>QUEUE: 128 KB</span>
+            <span class="ok">+4ms</span>
+          </div>
+        </div>
+
+        <!-- Node 02a: Chunk -->
+        <div id="node-2a" class="node-card" style="left: 596px; top: 280px">
+          <div class="node-top">
+            <span class="node-step">02A // PARSE</span>
+            <span class="node-badge">AST</span>
+          </div>
+          <div class="node-title">Semantic Chunker</div>
+          <div class="node-sub">512-token sliding window with overlap</div>
+          <div class="node-footer">
+            <span>CHUNKS: 24</span>
+            <span class="ok">+11ms</span>
+          </div>
+        </div>
+
+        <!-- Node 02b: Embed (includes synced Lottie orb!) -->
+        <div id="node-2b" class="node-card" style="left: 596px; top: 630px">
+          <div class="node-top">
+            <span class="node-step">02B // EMBED</span>
+            <div id="lottie-orb" data-layout-allow-overflow="true"></div>
+          </div>
+          <div class="node-title">Vector Encoder</div>
+          <div class="node-sub">1536-dim float16 batch normalization</div>
+          <div class="node-footer">
+            <span>LOTTIE: SYNCED</span>
+            <span class="ok">+18ms</span>
+          </div>
+        </div>
+
+        <!-- Node 03: Retrieve -->
+        <div id="node-3" class="node-card" style="left: 1084px; top: 455px">
+          <div class="node-top">
+            <span class="node-step">03 // RETRIEVE</span>
+            <span class="node-badge">HNSW</span>
+          </div>
+          <div class="node-title">Hybrid Index</div>
+          <div class="node-sub">Reciprocal rank fusion + top-K filter</div>
+          <div class="node-footer">
+            <span>TOP-K: 8</span>
+            <span class="ok">+9ms</span>
+          </div>
+        </div>
+
+        <!-- Node 04: Output (includes synced Lottie checkmark!) -->
+        <div id="node-4" class="node-card" style="left: 1500px; top: 455px; width: 308px">
+          <div class="node-top">
+            <span class="node-step">04 // OUTPUT</span>
+            <div id="lottie-check" data-layout-allow-overflow="true"></div>
+          </div>
+          <div class="node-title">Verified Answer</div>
+          <div class="node-sub">Grounded response ready for delivery</div>
+          <div class="node-footer">
+            <span>TOTAL: 42ms</span>
+            <span class="ok">PASS</span>
+          </div>
+        </div>
+
+        <div id="pipeline-footer">
+          <div class="tech-tag"><strong>SVG</strong> STROKE-DASHOFFSET</div>
+          <div class="tech-tag"><strong>GSAP</strong> MOTIONPATH</div>
+          <div class="tech-tag"><strong>LOTTIE</strong> SEEK ADAPTER</div>
+          <div class="tech-tag"><strong>WEBGL</strong> GRID SHADER</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Deterministic inline Lottie animations (5.0s @ 60fps = 300 frames, full Bodymovin v5 schema)
+      const EASE_IO = { i: { x: [0.42], y: [1] }, o: { x: [0.58], y: [0] } };
+      const EASE_IO2 = { i: { x: [0.42, 0.42], y: [1, 1] }, o: { x: [0.58, 0.58], y: [0, 0] } };
+      const EASE_LIN = { i: { x: [1], y: [1] }, o: { x: [0], y: [0] } };
+
+      // 1. Orbital vector pulse icon (transparent background, glowing cyan arc + indigo core)
+      const LOTTIE_ORB = {
+        v: "5.7.4",
+        fr: 60,
+        ip: 0,
+        op: 300,
+        w: 100,
+        h: 100,
+        nm: "OrbitalPulse",
+        ddd: 0,
+        assets: [],
+        layers: [
+          {
+            ddd: 0,
+            ind: 1,
+            ty: 4,
+            nm: "Ring",
+            sr: 1,
+            ks: {
+              o: { a: 0, k: 100 },
+              r: {
+                a: 1,
+                k: [
+                  { t: 0, s: [0], ...EASE_LIN },
+                  { t: 300, s: [720] },
+                ],
+              },
+              p: { a: 0, k: [50, 50, 0] },
+              a: { a: 0, k: [0, 0, 0] },
+              s: { a: 0, k: [100, 100, 100] },
+            },
+            shapes: [
+              {
+                ty: "gr",
+                nm: "RingGroup",
+                it: [
+                  {
+                    ty: "el",
+                    nm: "Ellipse",
+                    d: 1,
+                    p: { a: 0, k: [0, 0] },
+                    s: { a: 0, k: [64, 64] },
+                  },
+                  {
+                    ty: "st",
+                    nm: "Stroke",
+                    c: { a: 0, k: [0.133, 0.827, 0.933, 1] },
+                    o: { a: 0, k: 100 },
+                    w: { a: 0, k: 7 },
+                    lc: 2,
+                    lj: 1,
+                    d: [
+                      { n: "d", nm: "dash", v: { a: 0, k: 85 } },
+                      { n: "g", nm: "gap", v: { a: 0, k: 130 } },
+                    ],
+                  },
+                  {
+                    ty: "tr",
+                    p: { a: 0, k: [0, 0] },
+                    a: { a: 0, k: [0, 0] },
+                    s: { a: 0, k: [100, 100] },
+                    r: { a: 0, k: 0 },
+                    o: { a: 0, k: 100 },
+                  },
+                ],
+              },
+            ],
+            ip: 0,
+            op: 300,
+            st: 0,
+          },
+          {
+            ddd: 0,
+            ind: 2,
+            ty: 4,
+            nm: "Core",
+            sr: 1,
+            ks: {
+              o: { a: 0, k: 100 },
+              r: { a: 0, k: 0 },
+              p: { a: 0, k: [50, 50, 0] },
+              a: { a: 0, k: [0, 0, 0] },
+              s: {
+                a: 1,
+                k: [
+                  { t: 0, s: [75, 75, 100], ...EASE_IO2 },
+                  { t: 150, s: [115, 115, 100], ...EASE_IO2 },
+                  { t: 300, s: [75, 75, 100] },
+                ],
+              },
+            },
+            shapes: [
+              {
+                ty: "gr",
+                nm: "CoreGroup",
+                it: [
+                  { ty: "el", nm: "Dot", d: 1, p: { a: 0, k: [0, 0] }, s: { a: 0, k: [26, 26] } },
+                  { ty: "fl", nm: "Fill", c: { a: 0, k: [0.388, 0.4, 0.945, 1] }, o: { a: 0, k: 100 }, r: 1 },
+                  {
+                    ty: "tr",
+                    p: { a: 0, k: [0, 0] },
+                    a: { a: 0, k: [0, 0] },
+                    s: { a: 0, k: [100, 100] },
+                    r: { a: 0, k: 0 },
+                    o: { a: 0, k: 100 },
+                  },
+                ],
+              },
+            ],
+            ip: 0,
+            op: 300,
+            st: 0,
+          },
+        ],
+      };
+
+      // 2. Emerald completion check that draws in between t=2.58s (f=155) and t=3.4s (f=205)
+      const LOTTIE_CHECK = {
+        v: "5.7.4",
+        fr: 60,
+        ip: 0,
+        op: 300,
+        w: 100,
+        h: 100,
+        nm: "VerifiedCheck",
+        ddd: 0,
+        assets: [],
+        layers: [
+          {
+            ddd: 0,
+            ind: 1,
+            ty: 4,
+            nm: "Circle",
+            sr: 1,
+            ks: {
+              o: { a: 0, k: 100 },
+              r: { a: 0, k: 0 },
+              p: { a: 0, k: [50, 50, 0] },
+              a: { a: 0, k: [0, 0, 0] },
+              s: {
+                a: 1,
+                k: [
+                  { t: 0, s: [0, 0, 100], ...EASE_IO2 },
+                  { t: 152, s: [0, 0, 100], ...EASE_IO2 },
+                  { t: 174, s: [108, 108, 100], ...EASE_IO2 },
+                  { t: 186, s: [100, 100, 100], ...EASE_IO2 },
+                  { t: 300, s: [100, 100, 100] },
+                ],
+              },
+            },
+            shapes: [
+              {
+                ty: "gr",
+                nm: "CircleGroup",
+                it: [
+                  { ty: "el", nm: "Ring", d: 1, p: { a: 0, k: [0, 0] }, s: { a: 0, k: [72, 72] } },
+                  { ty: "st", nm: "Stroke", c: { a: 0, k: [0.063, 0.725, 0.506, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 6 }, lc: 2, lj: 1 },
+                  { ty: "fl", nm: "Fill", c: { a: 0, k: [0.063, 0.725, 0.506, 1] }, o: { a: 0, k: 18 }, r: 1 },
+                  {
+                    ty: "tr",
+                    p: { a: 0, k: [0, 0] },
+                    a: { a: 0, k: [0, 0] },
+                    s: { a: 0, k: [100, 100] },
+                    r: { a: 0, k: 0 },
+                    o: { a: 0, k: 100 },
+                  },
+                ],
+              },
+            ],
+            ip: 0,
+            op: 300,
+            st: 0,
+          },
+          {
+            ddd: 0,
+            ind: 2,
+            ty: 4,
+            nm: "Tick",
+            sr: 1,
+            ks: {
+              o: { a: 0, k: 100 },
+              r: { a: 0, k: 0 },
+              p: { a: 0, k: [50, 50, 0] },
+              a: { a: 0, k: [0, 0, 0] },
+              s: { a: 0, k: [100, 100, 100] },
+            },
+            shapes: [
+              {
+                ty: "gr",
+                nm: "TickGroup",
+                it: [
+                  {
+                    ty: "sh",
+                    nm: "TickPath",
+                    ks: {
+                      a: 0,
+                      k: {
+                        i: [[0, 0], [0, 0], [0, 0]],
+                        o: [[0, 0], [0, 0], [0, 0]],
+                        v: [[-15, 2], [-4, 13], [17, -11]],
+                        c: false,
+                      },
+                    },
+                  },
+                  {
+                    ty: "tm",
+                    nm: "Trim",
+                    s: { a: 0, k: 0 },
+                    e: {
+                      a: 1,
+                      k: [
+                        { t: 0, s: [0], ...EASE_IO },
+                        { t: 165, s: [0], ...EASE_IO },
+                        { t: 205, s: [100], ...EASE_IO },
+                        { t: 300, s: [100] },
+                      ],
+                    },
+                    o: { a: 0, k: 0 },
+                    m: 1,
+                  },
+                  {
+                    ty: "st",
+                    nm: "TickStroke",
+                    c: { a: 0, k: [0.063, 0.725, 0.506, 1] },
+                    o: { a: 0, k: 100 },
+                    w: { a: 0, k: 7 },
+                    lc: 2,
+                    lj: 2,
+                  },
+                  {
+                    ty: "tr",
+                    p: { a: 0, k: [0, 0] },
+                    a: { a: 0, k: [0, 0] },
+                    s: { a: 0, k: [100, 100] },
+                    r: { a: 0, k: 0 },
+                    o: { a: 0, k: 100 },
+                  },
+                ],
+              },
+            ],
+            ip: 0,
+            op: 300,
+            st: 0,
+          },
+        ],
+      };
+
+      gsap.registerPlugin(MotionPathPlugin);
+
+      const orbAnim = lottie.loadAnimation({
+        container: document.getElementById("lottie-orb"),
+        renderer: "svg",
+        loop: false,
+        autoplay: false,
+        animationData: LOTTIE_ORB,
+      });
+      const checkAnim = lottie.loadAnimation({
+        container: document.getElementById("lottie-check"),
+        renderer: "svg",
+        loop: false,
+        autoplay: false,
+        animationData: LOTTIE_CHECK,
+      });
+      window.__hfLottie = window.__hfLottie || [];
+      window.__hfLottie.push(orbAnim, checkAnim);
+
+      function waitLottieReady(anim) {
+        if (anim.isLoaded) return Promise.resolve();
+        return new Promise((resolve) => anim.addEventListener("DOMLoaded", resolve, { once: true }));
+      }
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["lottie"] = Promise.all([
+        waitLottieReady(orbAnim),
+        waitLottieReady(checkAnim),
+      ]);
+
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(
+        "#header",
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "power4.out" },
+        0.05,
+      );
+      tl.fromTo(
+        "#pipeline-footer .tech-tag",
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.4, stagger: 0.08, ease: "power4.out" },
+        0.2,
+      );
+
+      // Node 1 enters
+      tl.fromTo(
+        "#node-1",
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" },
+        0.15,
+      );
+      tl.fromTo(
+        "#node-1",
+        { borderColor: "#27272A" },
+        { borderColor: "#22D3EE", duration: 0.25, ease: "power2.out" },
+        0.45,
+      );
+
+      // Helper for SVG stroke draw + GSAP MotionPath packet
+      function animateEdge(baseSel, pathSel, pktSel, start, dur, targetNodeSel, glowColor) {
+        const pathEl = document.querySelector(pathSel);
+        const len = pathEl.getTotalLength();
+        tl.fromTo(baseSel, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, start);
+        tl.fromTo(
+          pathEl,
+          { strokeDasharray: `${len}`, strokeDashoffset: len, opacity: 0.3 },
+          { strokeDashoffset: 0, opacity: 1, duration: dur, ease: "power2.inOut" },
+          start,
+        );
+        tl.fromTo(
+          pktSel,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.08, ease: "none" },
+          start,
+        );
+        tl.to(
+          pktSel,
+          {
+            motionPath: { path: pathSel, align: pathSel, alignOrigin: [0.5, 0.5] },
+            duration: dur,
+            ease: "power2.inOut",
+          },
+          start,
+        );
+        tl.to(
+          pktSel,
+          { opacity: 0, duration: 0.12, ease: "none" },
+          start + dur - 0.05,
+        );
+        if (targetNodeSel) {
+          tl.fromTo(
+            targetNodeSel,
+            { opacity: 0, y: 20, borderColor: "#27272A" },
+            { opacity: 1, y: 0, borderColor: glowColor, duration: 0.4, ease: "power4.out" },
+            start + dur * 0.45,
+          );
+        }
+      }
+
+      animateEdge("#base-1a", "#path-1a", "#pkt-1a", 0.5, 0.75, "#node-2a", "#22D3EE");
+      animateEdge("#base-1b", "#path-1b", "#pkt-1b", 0.62, 0.75, "#node-2b", "#6366F1");
+      animateEdge("#base-2a", "#path-2a", "#pkt-2a", 1.45, 0.7, "#node-3", "#22D3EE");
+      animateEdge("#base-2b", "#path-2b", "#pkt-2b", 1.55, 0.7, null, null);
+      animateEdge("#base-3", "#path-3", "#pkt-3", 2.25, 0.55, "#node-4", "#10B981");
+
+      // Keep timeline spanning full 5.0s
+      tl.to({}, { duration: 0 }, 5.0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+
+    <script type="module">
+      import { THREE } from "./assets/vendor/three-kit.mjs";
+      import { createThreeStage } from "./assets/vendor/hf-motion-kit.mjs";
+      import { createTechGridShaderMaterial } from "./assets/vendor/hf-shaders.mjs";
+
+      const canvas = document.getElementById("bg-shader");
+      const camera = new THREE.OrthographicCamera(-16, 16, 9, -9, 0.1, 50);
+      camera.position.set(0, 12, 0);
+      camera.lookAt(0, 0, 0);
+
+      createThreeStage(THREE, null, {
+        canvas,
+        width: 1920,
+        height: 1080,
+        readyKey: "bg-shader",
+        clearColor: 0x09090b,
+        exposure: 1.0,
+        camera,
+        seed: 3030,
+        duration: 5,
+        buildScene: ({ scene }) => {
+          const gridMat = createTechGridShaderMaterial(THREE, {
+            gridScale: 0.75,
+            fadeRadius: 16.0,
+          });
+          const plane = new THREE.Mesh(new THREE.PlaneGeometry(34, 20), gridMat);
+          plane.rotation.x = -Math.PI / 2;
+          scene.add(plane);
+          return function poseAt(t) {
+            gridMat.uniforms.uTime.value = t;
+          };
+        },
+      });
+    </script>
+  </body>
+</html>

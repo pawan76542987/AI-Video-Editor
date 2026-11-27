@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Test 02 — Floating Isometric 3D UI Cards</title>
+    <link rel="stylesheet" href="assets/fonts/brand-fonts.css" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #09090b;
+        color: #f4f4f5;
+        font-family: "Inter", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #09090b;
+      }
+      #gl-canvas {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        display: block;
+      }
+      #hud {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      #top-header {
+        position: absolute;
+        left: 96px;
+        top: 52px;
+      }
+      #eyebrow {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: #22d3ee;
+        margin-bottom: 10px;
+      }
+      #title {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 56px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.06;
+        color: #f4f4f5;
+      }
+      #subtitle {
+        margin-top: 10px;
+        font-family: "Inter", sans-serif;
+        font-size: 22px;
+        color: #a1a1aa;
+      }
+      #status-bar {
+        position: absolute;
+        left: 112px;
+        bottom: 76px;
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+      .chip {
+        padding: 12px 20px;
+        border-radius: 10px;
+        background: rgba(24, 24, 27, 0.88);
+        border: 1px solid #27272a;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 17px;
+        color: #a1a1aa;
+      }
+      .chip strong {
+        color: #f4f4f5;
+        font-weight: 600;
+      }
+      .chip.active {
+        border-color: rgba(34, 211, 238, 0.5);
+        color: #22d3ee;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="5"
+      data-fps="60"
+      data-width="1920"
+      data-height="1080"
+    >
+      <canvas
+        id="gl-canvas"
+        class="clip"
+        data-start="0"
+        data-duration="5"
+        data-track-index="0"
+      ></canvas>
+
+      <div id="hud" class="clip" data-start="0" data-duration="5" data-track-index="1">
+        <div id="top-header">
+          <div id="eyebrow">02 // FLOATING ISOMETRIC 3D UI</div>
+          <h1 id="title">Spatial Telemetry Cards</h1>
+          <p id="subtitle">Orthographic Three.js · High-DPI CanvasTexture · Fresnel Glass</p>
+        </div>
+        <div id="status-bar">
+          <div class="chip active">CAM: <strong>ISOMETRIC 35.26°</strong></div>
+          <div class="chip">SHADER: <strong>FRESNEL RIM + BLOOM</strong></div>
+          <div class="chip">SYNC: <strong>SEEK-DETERMINISTIC</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import {
+        THREE,
+        RoundedBoxGeometry,
+        EffectComposer,
+        RenderPass,
+        UnrealBloomPass,
+        OutputPass,
+      } from "./assets/vendor/three-kit.mjs";
+      import {
+        createThreeStage,
+        easeOutExpo,
+        easeInOutCubic,
+        smoothstep,
+      } from "./assets/vendor/hf-motion-kit.mjs";
+      import {
+        createTechGridShaderMaterial,
+        createFresnelGlassMaterial,
+        createDataFlowShaderMaterial,
+      } from "./assets/vendor/hf-shaders.mjs";
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        "#top-header",
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" },
+        0.05,
+      );
+      tl.fromTo(
+        "#status-bar .chip",
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.45, stagger: 0.12, ease: "power4.out" },
+        0.4,
+      );
+
+      const canvas = document.getElementById("gl-canvas");
+      const frustum = 6.2;
+      const aspect = 1920 / 1080;
+      const camera = new THREE.OrthographicCamera(
+        -frustum * aspect,
+        frustum * aspect,
+        frustum,
+        -frustum,
+        0.1,
+        100,
+      );
+      camera.position.set(12.5, 10.4, 12.5);
+      camera.lookAt(0, -0.35, 0);
+
+      function roundRectPath(g, x, y, w, h, r) {
+        g.beginPath();
+        g.moveTo(x + r, y);
+        g.arcTo(x + w, y, x + w, y + h, r);
+        g.arcTo(x + w, y + h, x, y + h, r);
+        g.arcTo(x, y + h, x, y, r);
+        g.arcTo(x, y, x + w, y, r);
+        g.closePath();
+      }
+
+      function drawUiCardTexture(spec) {
+        const W = 1024;
+        const H = 640;
+        const c = document.createElement("canvas");
+        c.width = W;
+        c.height = H;
+        const g = c.getContext("2d");
+
+        // Obsidian surface
+        g.fillStyle = "#141418";
+        g.fillRect(0, 0, W, H);
+
+        // Top subtle gradient header glow
+        const grad = g.createLinearGradient(0, 0, W, 0);
+        grad.addColorStop(0, "rgba(99, 102, 241, 0.22)");
+        grad.addColorStop(1, "rgba(34, 211, 238, 0.16)");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, W, 116);
+
+        // Hairline divider & border
+        g.strokeStyle = spec.accent;
+        g.lineWidth = 6;
+        roundRectPath(g, 6, 6, W - 12, H - 12, 28);
+        g.stroke();
+
+        g.fillStyle = "#27272A";
+        g.fillRect(0, 116, W, 2);
+
+        // Window dots + tag
+        const dots = ["#F43F5E", "#F59E0B", "#10B981"];
+        dots.forEach((col, i) => {
+          g.fillStyle = col;
+          g.beginPath();
+          g.arc(54 + i * 32, 58, 9, 0, Math.PI * 2);
+          g.fill();
+        });
+
+        g.fillStyle = spec.accent;
+        g.font = '600 28px "JetBrains Mono", monospace';
+        g.fillText(spec.tag, 174, 68);
+
+        g.fillStyle = "#F4F4F5";
+        g.font = '700 46px "Space Grotesk", sans-serif';
+        g.fillText(spec.title, 48, 200);
+
+        g.fillStyle = "#A1A1AA";
+        g.font = '400 26px "Inter", sans-serif';
+        g.fillText(spec.subtitle, 48, 244);
+
+        if (spec.kind === "metrics") {
+          g.fillStyle = "#22D3EE";
+          g.font = '700 94px "Space Grotesk", sans-serif';
+          g.fillText("142 tok/s", 48, 376);
+
+          g.fillStyle = "#10B981";
+          g.font = '600 30px "JetBrains Mono", monospace';
+          g.fillText("P95: 38ms  ·  +18.4% THROUGHPUT", 48, 428);
+
+          // Sparkline bars
+          const vals = [0.35, 0.42, 0.38, 0.55, 0.62, 0.58, 0.74, 0.81, 0.79, 0.92, 0.96, 1.0];
+          vals.forEach((v, idx) => {
+            const bx = 48 + idx * 78;
+            const bh = Math.round(v * 110);
+            g.fillStyle = idx >= 9 ? "#22D3EE" : "#6366F1";
+            roundRectPath(g, bx, 592 - bh, 56, bh, 8);
+            g.fill();
+          });
+        } else if (spec.kind === "code") {
+          roundRectPath(g, 44, 278, W - 88, 314, 18);
+          g.fillStyle = "#09090B";
+          g.fill();
+          g.strokeStyle = "#27272A";
+          g.lineWidth = 2;
+          g.stroke();
+
+          const lines = [
+            ["const", "#818CF8", " stage = createThreeStage({"],
+            ["  bloom:", "#22D3EE", " { strength: 0.48, radius: 0.35 },"],
+            ["  seek:", "#10B981", " (t) => poseAt(t),"],
+            ["  deterministic:", "#F59E0B", " true"],
+            ["});", "#F4F4F5", ""],
+          ];
+          lines.forEach(([kw, col, rest], i) => {
+            const ly = 342 + i * 52;
+            g.font = '500 28px "JetBrains Mono", monospace';
+            g.fillStyle = col;
+            g.fillText(kw, 76, ly);
+            const kwW = g.measureText(kw).width;
+            g.fillStyle = "#F4F4F5";
+            g.fillText(rest, 76 + kwW, ly);
+          });
+        } else if (spec.kind === "cluster") {
+          const nodes = [
+            ["NODE-01 // H100", 0.94, "#22D3EE"],
+            ["NODE-02 // H100", 0.88, "#6366F1"],
+            ["NODE-03 // H100", 0.91, "#22D3EE"],
+            ["NODE-04 // H100", 0.96, "#10B981"],
+          ];
+          nodes.forEach(([lbl, pct, col], i) => {
+            const ny = 296 + i * 76;
+            g.fillStyle = "#F4F4F5";
+            g.font = '600 26px "JetBrains Mono", monospace';
+            g.fillText(lbl, 48, ny + 26);
+
+            roundRectPath(g, 360, ny, 520, 34, 10);
+            g.fillStyle = "#09090B";
+            g.fill();
+
+            roundRectPath(g, 360, ny, Math.round(520 * pct), 34, 10);
+            g.fillStyle = col;
+            g.fill();
+
+            g.fillStyle = col;
+            g.fillText(`${Math.round(pct * 100)}%`, 900, ny + 26);
+          });
+        } else {
+          // Diff card
+          const rows = [
+            ["- renderer.setAnimationLoop(loop);", "rgba(244, 63, 94, 0.16)", "#F43F5E"],
+            ["+ window.addEventListener('hf-seek', draw);", "rgba(16, 185, 129, 0.16)", "#10B981"],
+            ["+ await renderer.compileAsync(scene, cam);", "rgba(34, 211, 238, 0.14)", "#22D3EE"],
+            ["+ gl.readPixels(0, 0, 1, 1, ...);", "rgba(99, 102, 241, 0.18)", "#818CF8"],
+          ];
+          rows.forEach(([txt, bg, fg], i) => {
+            const ry = 288 + i * 76;
+            roundRectPath(g, 44, ry, W - 88, 60, 10);
+            g.fillStyle = bg;
+            g.fill();
+            g.fillStyle = fg;
+            g.font = '500 26px "JetBrains Mono", monospace';
+            g.fillText(txt, 66, ry + 39);
+          });
+        }
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 4;
+        return tex;
+      }
+
+      const CARD_SPECS = [
+        {
+          kind: "metrics",
+          tag: "01 // HERO METRICS",
+          title: "Inference Throughput",
+          subtitle: "Live token stream & latency telemetry",
+          accent: "#22D3EE",
+          basePos: new THREE.Vector3(-1.35, -0.75, 2.55),
+          phase: 0.0,
+          hero: true,
+        },
+        {
+          kind: "code",
+          tag: "02 // RENDER CONTRACT",
+          title: "Seekable Runtime",
+          subtitle: "Zero wall-clock dependency per frame",
+          accent: "#6366F1",
+          basePos: new THREE.Vector3(3.85, -0.55, -1.35),
+          phase: 1.4,
+          hero: false,
+        },
+        {
+          kind: "cluster",
+          tag: "03 // GPU CLUSTER",
+          title: "Compute Utilization",
+          subtitle: "Parallel shader & WebGL2 workers",
+          accent: "#10B981",
+          basePos: new THREE.Vector3(-4.6, 0.15, -1.75),
+          phase: 2.7,
+          hero: false,
+        },
+        {
+          kind: "diff",
+          tag: "04 // PATCH VERIFIED",
+          title: "Timeline Lock Diff",
+          subtitle: "Deterministic MP4 frame export",
+          accent: "#818CF8",
+          basePos: new THREE.Vector3(0.4, 0.65, -4.4),
+          phase: 3.9,
+          hero: false,
+        },
+      ];
+
+      createThreeStage(
+        THREE,
+        { EffectComposer, RenderPass, UnrealBloomPass, OutputPass },
+        {
+          canvas,
+          width: 1920,
+          height: 1080,
+          readyKey: "main",
+          clearColor: 0x09090b,
+          exposure: 1.12,
+          bloom: { strength: 0.42, radius: 0.35, threshold: 0.72 },
+          camera,
+          seed: 4042,
+          duration: 5,
+          timeline: tl,
+          buildScene: ({ scene }) => {
+            scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+            const key = new THREE.DirectionalLight(0xf4f4f5, 2.0);
+            key.position.set(4, 10, 6);
+            scene.add(key);
+            const rim = new THREE.DirectionalLight(0x22d3ee, 1.4);
+            rim.position.set(-8, 4, -6);
+            scene.add(rim);
+
+            // Precision floor grid
+            const gridMat = createTechGridShaderMaterial(THREE, {
+              gridScale: 1.1,
+              fadeRadius: 15.0,
+            });
+            const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), gridMat);
+            floor.rotation.x = -Math.PI / 2;
+            floor.position.set(0, -3.0, 0);
+            scene.add(floor);
+
+            const stageGroup = new THREE.Group();
+            scene.add(stageGroup);
+
+            const cardGeo = new RoundedBoxGeometry(4.0, 2.5, 0.12, 4, 0.08);
+            const backplateGeo = new RoundedBoxGeometry(4.14, 2.64, 0.06, 4, 0.09);
+
+            const cards = CARD_SPECS.map((spec) => {
+              const group = new THREE.Group();
+              const uiTex = drawUiCardTexture(spec);
+
+              const bodyMat = new THREE.MeshStandardMaterial({
+                color: 0x18181b,
+                metalness: 0.45,
+                roughness: 0.48,
+              });
+              const faceMat = new THREE.MeshStandardMaterial({
+                map: uiTex,
+                metalness: 0.08,
+                roughness: 0.35,
+                emissive: new THREE.Color(spec.accent),
+                emissiveIntensity: spec.hero ? 0.1 : 0.04,
+              });
+
+              const cardMesh = new THREE.Mesh(cardGeo, [
+                bodyMat,
+                bodyMat,
+                bodyMat,
+                bodyMat,
+                faceMat,
+                bodyMat,
+              ]);
+              group.add(cardMesh);
+
+              const glassMat = createFresnelGlassMaterial(THREE, {
+                baseColor: 0x111114,
+                rimColor: 0x6366f1,
+                signalColor: new THREE.Color(spec.accent).getHex(),
+                opacity: 0.42,
+                rimPower: 2.0,
+                sheenSpeed: 0.38,
+              });
+              const backplate = new THREE.Mesh(backplateGeo, glassMat);
+              backplate.position.z = -0.09;
+              group.add(backplate);
+
+              // Subtle shadow/reflection pad under each floating card
+              const padMat = new THREE.MeshBasicMaterial({
+                color: spec.accent,
+                transparent: true,
+                opacity: 0.14,
+              });
+              const pad = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 0.18), padMat);
+              pad.position.set(0, -1.65, 0);
+              pad.rotation.x = -Math.PI / 2;
+              group.add(pad);
+
+              group.position.copy(spec.basePos);
+              stageGroup.add(group);
+              return { group, glassMat, faceMat, spec };
+            });
+
+            // Glowing isometric data links connecting cards
+            const linkCurves = [
+              new THREE.CatmullRomCurve3([
+                new THREE.Vector3(-1.35, -0.75, 2.55),
+                new THREE.Vector3(1.2, -0.25, 0.6),
+                new THREE.Vector3(3.85, -0.55, -1.35),
+              ]),
+              new THREE.CatmullRomCurve3([
+                new THREE.Vector3(-1.35, -0.75, 2.55),
+                new THREE.Vector3(-3.0, -0.15, 0.4),
+                new THREE.Vector3(-4.6, 0.15, -1.75),
+              ]),
+              new THREE.CatmullRomCurve3([
+                new THREE.Vector3(0.4, 0.65, -4.4),
+                new THREE.Vector3(-0.4, 0.15, -1.0),
+                new THREE.Vector3(-1.35, -0.75, 2.55),
+              ]),
+            ];
+            const linkMats = linkCurves.map((curve, idx) => {
+              const mat = createDataFlowShaderMaterial(THREE, {
+                pulseColor: 0x22d3ee,
+                accentColor: 0x6366f1,
+                speed: 0.68 + idx * 0.1,
+                pulseCount: 2.0,
+                pulseWidth: 0.16,
+                baseOpacity: 0.22,
+                glowIntensity: 2.2,
+                phaseOffset: idx * 0.35,
+              });
+              const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.025, 8, false), mat);
+              stageGroup.add(tube);
+              return mat;
+            });
+
+            return function poseAt(t) {
+              gridMat.uniforms.uTime.value = t;
+
+              // Subtle isometric camera breathe/pan
+              const pan = easeInOutCubic(smoothstep(0.0, 5.0, t));
+              camera.position.set(11.5 - pan * 1.4, 9.6 + Math.sin(pan * Math.PI) * 0.5, 11.5 + pan * 0.8);
+              camera.lookAt(0, -0.2, -0.3);
+
+              cards.forEach(({ group, glassMat, faceMat, spec }, idx) => {
+                const enter = easeOutExpo(smoothstep(idx * 0.18, 0.95 + idx * 0.18, t));
+                const floatY = Math.sin(t * 2.0 + spec.phase) * 0.16 * enter;
+                const heroLift = spec.hero ? easeInOutCubic(smoothstep(1.8, 3.2, t)) * 0.45 : 0;
+
+                group.position.set(
+                  spec.basePos.x,
+                  spec.basePos.y - (1 - enter) * 2.6 + floatY + heroLift,
+                  spec.basePos.z + heroLift * 0.5,
+                );
+                // Tilt slightly toward isometric camera + gentle deterministic rock
+                group.rotation.y = Math.PI / 4 + Math.sin(t * 1.1 + spec.phase) * 0.045;
+                group.rotation.x = -0.18 + (1 - enter) * 0.28;
+                group.scale.setScalar(0.84 + 0.16 * enter + (spec.hero ? heroLift * 0.1 : 0));
+
+                glassMat.uniforms.uTime.value = t;
+                glassMat.uniforms.uHighlight.value = spec.hero
+                  ? 0.45 + 0.55 * smoothstep(1.8, 3.0, t)
+                  : 0.2;
+                faceMat.emissiveIntensity = spec.hero ? 0.14 : 0.05;
+              });
+
+              const linkAlpha = smoothstep(0.85, 1.55, t);
+              linkMats.forEach((m) => {
+                m.uniforms.uTime.value = t;
+                m.uniforms.uBaseOpacity.value = 0.22 * linkAlpha;
+                m.uniforms.uGlow.value = 2.2 * linkAlpha;
+              });
+            };
+          },
+        },
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,248 @@
+<template id="arch_3d-template">
+  <style>
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/Space-Grotesk-600.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/Space-Grotesk-700.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/Inter-400.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/Inter-500.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/Inter-600.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/Inter-700.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/JetBrains-Mono-400.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/JetBrains-Mono-500.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/JetBrains-Mono-600.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/JetBrains-Mono-700.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+:root {
+  --bg-canvas: #09090B;
+  --bg-frame: #111114;
+  --bg-surface: #18181B;
+  --border: #27272A;
+  --accent: #6366F1;
+  --accent-light: #A5B4FC;
+  --signal: #22D3EE;
+  --text: #F4F4F5;
+  --text-sec: #D4D4D8;
+  --text-muted: #A1A1AA;
+  --ok: #34D399;
+  --err: #FB7185;
+  --warn: #FBBF24;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+#root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg-canvas);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+.gl-stage {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  display: block;
+}
+.hud-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hud-header {
+  position: absolute;
+  left: 124px;
+  top: 294px;
+  width: 744px;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(24, 24, 27, 0.90);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 29px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--signal);
+  margin-bottom: 14px;
+}
+.eyebrow .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 12px var(--signal);
+}
+.hud-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+.grad-ai {
+  background: linear-gradient(135deg, #818CF8 0%, #22D3EE 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+
+#arch-leaders {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+}
+.ldr-line {
+  fill: none;
+  stroke: #6366F1;
+  stroke-width: 2.5;
+  opacity: 0;
+}
+.ldr-dot {
+  fill: #22D3EE;
+  opacity: 0;
+}
+.arch-pill {
+  position: absolute;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: rgba(24, 24, 27, 0.92);
+  border: 1px solid #27272A;
+  font-family: var(--font-mono);
+  font-size: 29px;
+  font-weight: 600;
+  color: var(--text);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+}
+.arch-pill span { color: var(--signal); }
+
+  </style>
+  <div id="root" data-composition-id="arch_3d" data-width="1080" data-height="1920" data-start="0" data-duration="2.970">
+    <canvas id="arch-canvas" class="gl-stage clip" data-start="0" data-duration="2.970" data-track-index="0" data-layout-allow-overflow="true"></canvas>
+    <div id="arch-hud" class="hud-layer clip" data-start="0" data-duration="2.970" data-track-index="1">
+      <div class="hud-header">
+        <div id="arch-eyebrow" class="eyebrow"><span class="dot"></span>03 // STACK ARCHITECTURE</div>
+        <div id="arch-title" class="hud-title"><span class="grad-ai">Antigravity</span> &times;<br/>HyperFrames</div>
+      </div>
+
+      <svg id="arch-leaders" viewBox="0 0 1080 1920" data-layout-ignore="true">
+        <path id="al-0" class="ldr-line" d="M 412 528 L 490 560" />
+        <circle id="ad-0" class="ldr-dot" cx="490" cy="560" r="6" />
+        <path id="al-1" class="ldr-line" d="M 590 662 L 642 630" />
+        <circle id="ad-1" class="ldr-dot" cx="590" cy="662" r="6" />
+        <path id="al-2" class="ldr-line" d="M 412 812 L 490 792" />
+        <circle id="ad-2" class="ldr-dot" cx="490" cy="792" r="6" />
+        <path id="al-3" class="ldr-line" d="M 556 962 L 598 942" />
+        <circle id="ad-3" class="ldr-dot" cx="556" cy="962" r="6" />
+      </svg>
+
+      <div id="ap-0" class="arch-pill" style="left:124px; top:488px"><span>01</span> INGRESS</div>
+      <div id="ap-1" class="arch-pill" style="left:602px; top:590px"><span>02</span> AGENT</div>
+      <div id="ap-2" class="arch-pill" style="left:124px; top:772px"><span>03</span> WEBGL2</div>
+      <div id="ap-3" class="arch-pill" style="left:518px; top:954px"><span>04</span> MP4</div>
+    </div>
+  </div>
+  <script type="module">
+    import { mountArch3D } from "./assets/scenes/arch-3d.mjs";
+    const tl = gsap.timeline({ paused: true });
+    mountArch3D({ canvas: document.getElementById("arch-canvas"), timeline: tl, duration: 2.97 });
+
+    tl.fromTo("#arch-title", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.24, ease: "power4.out" }, 0.02);
+    for (let i = 0; i < 4; i++) {
+      const at = 0.28 + i * 0.34;
+      tl.fromTo(`#ad-${i}`, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power3.out" }, at);
+      tl.fromTo(
+        `#al-${i}`,
+        { opacity: 0, strokeDasharray: "200", strokeDashoffset: 200 },
+        { opacity: 0.9, strokeDashoffset: 0, duration: 0.24, ease: "power2.out" },
+        at + 0.04,
+      );
+      tl.fromTo(`#ap-${i}`, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.24, ease: "power4.out" }, at + 0.08);
+    }
+    tl.to("#arch-hud", { opacity: 0, duration: 0.18, ease: "power2.in", immediateRender: false }, 2.79);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["arch_3d"] = tl;
+  </script>
+</template>

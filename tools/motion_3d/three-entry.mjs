@@ -1,0 +1,13 @@
+export * from "three";
+import * as THREE_NS from "three";
+export { THREE_NS as THREE };
+export { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+export { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+export * as BufferGeometryUtils from "three/examples/jsm/utils/BufferGeometryUtils.js";
+export { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
+export { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+export { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
+export { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
+export { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
+export { CopyShader } from "three/examples/jsm/shaders/CopyShader.js";
+export { LuminosityHighPassShader } from "three/examples/jsm/shaders/LuminosityHighPassShader.js";

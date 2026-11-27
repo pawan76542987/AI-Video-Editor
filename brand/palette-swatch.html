@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[Brand Name] — Brand Design System &amp; Palette Swatch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./design-tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--brand-bg-canvas);
+      color: var(--brand-text-primary);
+      font-family: var(--brand-font-sans);
+      line-height: 1.5;
+      padding: 48px 24px 80px;
+    }
+    .container { max-width: 1180px; margin: 0 auto; display: grid; gap: 40px; }
+    header {
+      border-bottom: 1px solid var(--brand-border-hairline);
+      padding-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-family: var(--brand-font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-accent-signal);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: var(--brand-font-display);
+      font-size: 36px;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .subtitle { color: var(--brand-text-secondary); font-size: 15px; margin-top: 6px; }
+    .spec-pill {
+      font-family: var(--brand-font-mono);
+      font-size: 12px;
+      background: var(--brand-bg-surface);
+      border: 1px solid var(--brand-border-hairline);
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: var(--brand-text-secondary);
+    }
+    h2 {
+      font-family: var(--brand-font-display);
+      font-size: 20px;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .swatch {
+      background: var(--brand-bg-surface);
+      border: 1px solid var(--brand-border-hairline);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 180ms ease, transform 180ms ease;
+    }
+    .swatch:hover { border-color: var(--brand-accent-primary); transform: translateY(-2px); }
+    .swatch-color { height: 74px; border-bottom: 1px solid var(--brand-border-subtle); }
+    .swatch-meta { padding: 12px 14px; }
+    .swatch-name { font-size: 13px; font-weight: 600; }
+    .swatch-hex {
+      font-family: var(--brand-font-mono);
+      font-size: 12px;
+      color: var(--brand-accent-signal);
+      margin-top: 2px;
+    }
+    .swatch-role { font-size: 12px; color: var(--brand-text-muted); margin-top: 4px; }
+    .type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--brand-bg-surface);
+      border: 1px solid var(--brand-border-hairline);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .frame-preview {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background:
+        radial-gradient(circle at 25% 20%, rgba(99, 102, 241, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(34, 211, 238, 0.08), transparent 40%),
+        var(--brand-bg-canvas);
+      border: 1px solid var(--brand-border-hairline);
+      border-radius: 16px;
+      padding: 3.5%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .screen-window {
+      width: 100%;
+      height: 100%;
+      background: var(--brand-bg-frame);
+      border: 1px solid var(--brand-border-hairline);
+      border-radius: 14px;
+      box-shadow: var(--brand-shadow-window);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+    .window-bar { display: flex; align-items: center; justify-content: space-between; }
+    .dots { display: flex; gap: 7px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brand-border-hairline); }
+    .code-spotlight {
+      background: var(--brand-bg-surface);
+      border: 1.5px solid var(--brand-accent-signal);
+      box-shadow: 0 0 0 4px var(--brand-accent-signal-soft);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-family: var(--brand-font-mono);
+      font-size: 13px;
+      max-width: 68%;
+      color: var(--brand-text-primary);
+    }
+    .code-dim { opacity: 0.45; font-family: var(--brand-font-mono); font-size: 13px; }
+    .lower-third {
+      position: absolute;
+      left: 5%;
+      bottom: 7%;
+      background: rgba(24, 24, 27, 0.92);
+      border: 1px solid var(--brand-border-hairline);
+      border-left: 3px solid var(--brand-accent-primary);
+      border-radius: 10px;
+      padding: 10px 16px;
+    }
+    .lt-title { font-size: 14px; font-weight: 600; }
+    .lt-sub { font-family: var(--brand-font-mono); font-size: 11px; color: var(--brand-text-secondary); }
+    .caption-pill {
+      position: absolute;
+      left: 50%;
+      bottom: 7%;
+      transform: translateX(-50%);
+      background: var(--brand-bg-caption-pill);
+      border: 1px solid var(--brand-border-hairline);
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      backdrop-filter: blur(10px);
+    }
+    .caption-pill .active { color: var(--brand-accent-signal); }
+    .pip-card {
+      position: absolute;
+      right: 5%;
+      bottom: 7%;
+      width: 19%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(160deg, #1E1E28, #111114);
+      border: 1px solid var(--brand-border-hairline);
+      outline: 1px solid var(--brand-border-accent-ring);
+      box-shadow: var(--brand-shadow-pip);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--brand-font-mono);
+      font-size: 11px;
+      color: var(--brand-text-secondary);
+    }
+    .copied-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--brand-bg-surface);
+      border: 1px solid var(--brand-accent-signal);
+      color: var(--brand-text-primary);
+      font-family: var(--brand-font-mono);
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease;
+    }
+    .copied-toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="eyebrow">01 // Brand Design System · Dark Precision Tech</div>
+        <h1>[Brand Name] Visual Identity</h1>
+        <p class="subtitle">Electric Indigo + Cyan Signal · 16:9 4K @ 60fps · Hybrid Talking-Head + Screen</p>
+      </div>
+      <div class="spec-pill">Master: 3840×2160 · -14 LUFS</div>
+    </header>
+
+    <section>
+      <h2>Color Palette (Click Swatch to Copy Hex)</h2>
+      <div class="swatch-grid" id="swatches"></div>
+    </section>
+
+    <section>
+      <h2>Typography System</h2>
+      <div class="type-grid">
+        <div class="card">
+          <div class="eyebrow">Display · Space Grotesk</div>
+          <div style="font-family: var(--brand-font-display); font-size: 28px; font-weight: 700; letter-spacing: -0.02em;">Ship Faster AI Systems</div>
+          <p class="subtitle">Headings, hooks, chapter cards, end-screen CTAs</p>
+        </div>
+        <div class="card">
+          <div class="eyebrow">UI &amp; Captions · Inter</div>
+          <div style="font-family: var(--brand-font-sans); font-size: 20px; font-weight: 600;">Clear, scannable developer narratives</div>
+          <p class="subtitle">Lower thirds, animated captions, diagram annotations</p>
+        </div>
+        <div class="card">
+          <div class="eyebrow">Code &amp; Metrics · JetBrains Mono</div>
+          <div style="font-family: var(--brand-font-mono); font-size: 16px; color: var(--brand-accent-signal);">const fps = 60; // -14.0 LUFS</div>
+          <p class="subtitle">Code blocks, terminal outputs, chapter indices, keycaps</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>16:9 Master Frame Staging Preview</h2>
+      <div class="frame-preview">
+        <div class="screen-window">
+          <div class="window-bar">
+            <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <span style="font-family: var(--brand-font-mono); font-size: 11px; color: var(--brand-text-muted);">agent-pipeline.ts</span>
+          </div>
+          <div class="code-dim">import { orchestrate } from "./runtime";</div>
+          <div class="code-spotlight">
+            <span style="color: var(--brand-accent-primary-light);">await</span> streamRender({ resolution: <span style="color: var(--brand-accent-signal);">"3840x2160"</span>, fps: 60 });
+          </div>
+          <div class="code-dim">export default pipeline;</div>
+        </div>
+        <div class="lower-third">
+          <div class="lt-title">[Presenter Name]</div>
+          <div class="lt-sub">02 // SYSTEM ARCHITECTURE</div>
+        </div>
+        <div class="caption-pill">Keep every frame <span class="active">razor-sharp</span> at 60fps</div>
+        <div class="pip-card">PiP Camera<br/>(Bottom-Right)</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="copied-toast" id="toast">Copied</div>
+  <script>
+    const palette = [
+      { name: "Canvas Obsidian", hex: "#09090B", role: "Master backdrop & chapter bg" },
+      { name: "Frame Container", hex: "#111114", role: "IDE / terminal window surface" },
+      { name: "Elevated Surface", hex: "#18181B", role: "Cards, nodes, lower thirds" },
+      { name: "Hairline Border", hex: "#27272A", role: "1px card & PiP borders" },
+      { name: "Electric Indigo", hex: "#6366F1", role: "Primary brand & PiP glow" },
+      { name: "Indigo Light", hex: "#818CF8", role: "Secondary accent & icon highlights" },
+      { name: "Cyan Signal", hex: "#22D3EE", role: "Active caption word & AI pulse" },
+      { name: "Text Primary", hex: "#F4F4F5", role: "Headings & body copy" },
+      { name: "Text Secondary", hex: "#A1A1AA", role: "Subtitles & annotations" },
+      { name: "Success", hex: "#10B981", role: "Passing tests & live states" },
+      { name: "Warning", hex: "#F59E0B", role: "Trade-offs & alerts" },
+      { name: "Error", hex: "#F43F5E", role: "Failing states & anti-patterns" }
+    ];
+    const grid = document.getElementById("swatches");
+    const toast = document.getElementById("toast");
+    palette.forEach(item => {
+      const el = document.createElement("div");
+      el.className = "swatch";
+      el.innerHTML = `<div class="swatch-color" style="background:${item.hex}"></div>
+        <div class="swatch-meta">
+          <div class="swatch-name">${item.name}</div>
+          <div class="swatch-hex">${item.hex}</div>
+          <div class="swatch-role">${item.role}</div>
+        </div>`;
+      el.onclick = () => {
+        navigator.clipboard?.writeText(item.hex);
+        toast.textContent = `Copied ${item.hex}`;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 1300);
+      };
+      grid.appendChild(el);
+    });
+  </script>
+</body>
+</html>

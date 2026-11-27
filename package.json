@@ -1,0 +1,20 @@
+{
+  "name": "ai-video-editor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-Video-Editor workspace with HyperFrames 3D, WebGL, GSAP, SVG, Lottie, and shader motion graphics.",
+  "type": "module",
+  "scripts": {
+    "sync:vendor": "node tools/sync_motion_vendor.mjs",
+    "hf:skills:check": "node .agents/skills/hyperframes/scripts/plugin-cli.mjs skills check"
+  },
+  "dependencies": {
+    "@lottiefiles/dotlottie-web": "^0.81.0",
+    "gsap": "^3.15.0",
+    "lottie-web": "^5.13.0",
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
