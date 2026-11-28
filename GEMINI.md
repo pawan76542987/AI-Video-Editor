@@ -8,7 +8,7 @@ This file loads automatically for the YouTube research, scripting, and video edi
 - **Keep Research Separate from Editing**:
   - **Research tools & artifacts**: `tools/` (`yt.py`, `reel_fetch.py`, `thumbs.py`, `script_check.py`) and `research/` (local Markdown tables, breakdowns, downloaded clips/frames, thumbnails, transcripts).
   - **Creator research context**: `brand/about_me/` (`who_i_am.md`, `how_you_work.md`, `voice.md`, `competitors.md`, `bullseye.md`), `brand/hook_rubric.md`, `brand/outro.txt`, `brand/style.md`.
-  - **Editing & production tools**: `projects/`, `assets/`, `exports/`, `scripts/`, `tools/transcribe.py`, `tools/tighten.py`, `tools/captions.py`, `tools/gif2mp4.py`, `tools/edit_kit/`, and the HyperFrames / Edit Kit skills (`hyperframes*`, `media-use`, `reverse-any-video`, `style-sampling`, `edit`, `design-system`, `script-and-audio`). Do not mix research downloads or Python research scripts into editing/production folders.
+  - **Editing & production tools**: `projects/`, `assets/`, `exports/`, `scripts/`, `tools/transcribe.py`, `tools/tighten.py`, `tools/captions.py`, `tools/gif2mp4.py`, `tools/motion_3d/`, `tools/edit_kit/`, and the HyperFrames / 3D Motion skills (`premium-3d-motion-editor`, `hyperframes*`, `media-use`, `reverse-any-video`, `style-sampling`, `edit`, `design-system`, `script-and-audio`). Do not mix research downloads or Python research scripts into editing/production folders.
 
 ## Local Markdown Mode (No Canva / No Paid APIs)
 - **Ideas Table**: Store and update the ideas table locally in `research/ideas_table.md` instead of Canva.
@@ -22,6 +22,7 @@ This file loads automatically for the YouTube research, scripting, and video edi
 ## Always
 - Read `brand/about_me/` before strategy, scripts, or research reports.
 - Read `brand/design.md` and `brand/brand-guidelines.md` before any visual or edit.
+- **Automatic Video Editing Skill Routing**: Whenever the user requests video editing, creating or upgrading an edit, 3D motion graphics, reels/Shorts, or explainer animations, automatically activate and follow **`premium-3d-motion-editor`** (`.agents/skills/premium-3d-motion-editor/SKILL.md`), defaulting final masters to native **4K UHD @ 60 FPS** (`2160 × 3840` vertical / `3840 × 2160` horizontal) and approval previews to **540p @ 30 FPS** rendered straight from source HyperFrames compositions without artificial upscaling.
 - The creator's words are theirs: fix grammar, never rewrite their lines without asking. On-screen text uses the creator's exact script words, never a paraphrase.
 - Never guess. If anything is unclear, ask with option questions (best guess first).
 - Never invent numbers or facts. Say what's missing.
@@ -41,7 +42,8 @@ This file loads automatically for the YouTube research, scripting, and video edi
 | Write or fix a script | `script` |
 | Structure script beats & cut/tighten voiceover audio | `script-and-audio` |
 | Sync/update video design system tokens (`brand/design.json`, `brand/design.md`) | `design-system` |
-| Edit a video from voiceover + storyboard + HyperFrames render | `edit` (engine: HyperFrames, kit in `tools/edit_kit/`) |
+| **Edit a video / build 3D motion graphics / upgrade an edit (DEFAULT)** | **`premium-3d-motion-editor`** (Three.js + HyperFrames + 20+ reusable 3D components, native 4K 60fps default) |
+| Legacy 2D template edit from `shots.py` (`tools/edit_kit/`) | `edit` (use only when flat `edit_kit` templates are explicitly requested) |
 | Study a batch of reels or videos | `study` |
 | Why did this one video work | `video-breakdown` |
 

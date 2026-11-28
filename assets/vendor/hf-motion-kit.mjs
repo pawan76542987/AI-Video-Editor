@@ -116,7 +116,8 @@ export function createThreeStage(THREE, post, options) {
     preserveDrawingBuffer: true,
     powerPreference: "high-performance",
   });
-  renderer.setPixelRatio(1);
+  const dpr = typeof window !== "undefined" ? (window.devicePixelRatio || 1) : 1;
+  renderer.setPixelRatio(dpr);
   renderer.setSize(width, height, false);
   renderer.setClearColor(clearColor, clearAlpha);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -136,16 +137,15 @@ export function createThreeStage(THREE, post, options) {
   if (bloom && post?.EffectComposer && post?.RenderPass && post?.UnrealBloomPass && post?.OutputPass) {
     const gl = renderer.getContext();
     const isWebGL2 = typeof WebGL2RenderingContext !== "undefined" && gl instanceof WebGL2RenderingContext;
-    const renderTarget = new THREE.WebGLRenderTarget(width, height, {
+    const renderTarget = new THREE.WebGLRenderTarget(width * dpr, height * dpr, {
       type: THREE.HalfFloatType,
       samples: isWebGL2 ? 4 : 0,
     });
     composer = new post.EffectComposer(renderer, renderTarget);
-    composer.setPixelRatio(1);
     composer.setSize(width, height);
     composer.addPass(new post.RenderPass(scene, camera));
     const bloomPass = new post.UnrealBloomPass(
-      new THREE.Vector2(width, height),
+      new THREE.Vector2(width * dpr, height * dpr),
       bloom.strength ?? 0.42,
       bloom.radius ?? 0.35,
       bloom.threshold ?? 0.75,
@@ -200,9 +200,23 @@ export function createThreeStage(THREE, post, options) {
   window.__hf.buildReady = window.__hf.buildReady || {};
   window.__hf.buildReady[readyKey] = ready;
 
+  const compEl = canvas?.closest?.("[data-composition-id]");
+  const compId = compEl?.getAttribute?.("data-composition-id");
+  const hostInMain = compId && compId !== "main" ? document.getElementById(compId) : null;
+  const hostStartAttr =
+    hostInMain?.getAttribute?.("data-start") ??
+    compEl?.getAttribute?.("data-start");
+  const startOffset =
+    typeof options.startTime === "number"
+      ? options.startTime
+      : Number.isFinite(Number(hostStartAttr))
+        ? Number(hostStartAttr)
+        : 0;
+
   let queue = ready;
   window.addEventListener("hf-seek", (event) => {
-    const t = event?.detail?.time ?? window.__hfThreeTime ?? 0;
+    const rawT = event?.detail?.time ?? window.__hfThreeTime ?? 0;
+    const t = Math.max(0, Math.min(duration, (Number(rawT) || 0) - startOffset));
     queue = queue
       .catch(() => {})
       .then(() => ready)

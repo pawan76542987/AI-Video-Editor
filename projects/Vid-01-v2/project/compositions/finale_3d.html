@@ -81,7 +81,6 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-
 :root {
   --bg-canvas: #09090B;
   --bg-frame: #111114;
@@ -119,29 +118,30 @@
 .hud-layer {
   position: absolute;
   inset: 0;
+  z-index: 15;
   pointer-events: none;
 }
 .hud-header {
   position: absolute;
   left: 124px;
-  top: 294px;
+  top: 288px;
   width: 744px;
 }
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 18px;
+  padding: 7px 16px;
   border-radius: 999px;
-  background: rgba(24, 24, 27, 0.90);
+  background: rgba(24, 24, 27, 0.92);
   border: 1px solid var(--border);
   font-family: var(--font-mono);
-  font-size: 29px;
+  font-size: 28px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--signal);
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 .eyebrow .dot {
   width: 10px;
@@ -153,7 +153,7 @@
 .hud-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 56px;
+  font-size: 48px;
   line-height: 1.06;
   letter-spacing: -0.025em;
   color: var(--text);
@@ -167,35 +167,32 @@
 
 
 #fin-header {
-  position: absolute;
-  left: 124px;
-  top: 294px;
-  width: 744px;
+  position: absolute; left: 124px; top: 288px; width: 744px;
 }
 #fin-hero {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 68px;
+  font-size: 52px;
   line-height: 1.02;
   letter-spacing: -0.03em;
   color: var(--text);
 }
 #fin-sub {
   display: inline-block;
-  margin-top: 14px;
-  padding: 10px 18px;
-  border-radius: 12px;
+  margin-top: 10px;
+  padding: 7px 14px;
+  border-radius: 10px;
   background: rgba(24, 24, 27, 0.92);
   border: 1px solid #27272A;
   font-family: var(--font-mono);
-  font-size: 29px;
+  font-size: 28px;
   color: var(--text-sec);
 }
 
   </style>
   <div id="root" data-composition-id="finale_3d" data-width="1080" data-height="1920" data-start="0" data-duration="3.450">
     <canvas id="fin-canvas" class="gl-stage clip" data-start="0" data-duration="3.450" data-track-index="0" data-layout-allow-overflow="true"></canvas>
-    <div id="fin-hud" class="hud-layer clip" data-start="0" data-duration="3.450" data-track-index="1" data-hold="true">
+    <div id="fin-hud" class="hud-layer clip" data-start="0" data-duration="3.450" data-track-index="1">
       <div id="fin-header" data-hold="true">
         <div id="fin-eyebrow" class="eyebrow"><span class="dot"></span>YAHI HAI</div>
         <div id="fin-hero">
@@ -211,10 +208,10 @@
     const tl = gsap.timeline({ paused: true });
     mountFinale3D({ canvas: document.getElementById("fin-canvas"), timeline: tl, duration: 3.45 });
 
-    tl.fromTo("#fin-eyebrow", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, 0.02);
-    tl.fromTo("#fh-1", { opacity: 0, filter: "blur(10px)", y: 14 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.34, ease: "expo.out" }, 0.55);
-    tl.fromTo("#fh-2", { opacity: 0, filter: "blur(10px)", y: 14 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.34, ease: "expo.out" }, 0.72);
-    tl.fromTo("#fin-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.30, ease: "expo.out" }, 1.05);
+    tl.fromTo("#fin-eyebrow", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: "power4.out" }, 0.02);
+    tl.fromTo("#fh-1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "expo.out" }, 0.10);
+    tl.fromTo("#fh-2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "expo.out" }, 0.18);
+    tl.fromTo("#fin-sub", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.22, ease: "expo.out" }, 0.28);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["finale_3d"] = tl;

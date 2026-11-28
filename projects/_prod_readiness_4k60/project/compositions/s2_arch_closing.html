@@ -1,0 +1,169 @@
+<template id="s2_arch_closing-template">
+  <style>
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/Space-Grotesk-600.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/Space-Grotesk-700.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/Inter-400.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/Inter-500.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/Inter-600.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/Inter-700.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/JetBrains-Mono-400.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/JetBrains-Mono-500.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/JetBrains-Mono-600.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/JetBrains-Mono-700.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #09090B; color: #F4F4F5; font-family: "Inter", sans-serif; }
+.gl { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+.hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+.hdr { position: absolute; left: 112px; top: 68px; max-width: 820px; }
+.badge { display: inline-block; padding: 8px 16px; border-radius: 999px; background: rgba(24,24,27,0.92); border: 1px solid #27272A; font-family: "JetBrains Mono", monospace; font-size: 28px; color: #22D3EE; margin-bottom: 10px; }
+.ttl { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 56px; line-height: 1.06; color: #F4F4F5; }
+  </style>
+  <div id="root" data-composition-id="s2_arch_closing" data-width="1920" data-height="1080" data-start="0" data-duration="3.800">
+    <canvas id="c2" class="gl clip" data-start="0" data-duration="3.800" data-track-index="0" data-layout-allow-overflow="true"></canvas>
+    <div id="h2" class="hud clip" data-start="0" data-duration="3.800" data-track-index="1">
+      <div id="fin-header" class="hdr" data-hold="true">
+        <div id="fin-eyebrow" class="badge">02 // ARCHITECTURE + CAPTIONS</div>
+        <div id="fh-1" class="ttl">EXPLODED STACK</div>
+        <div id="fh-2" class="ttl" style="color:#22D3EE">PRODUCTION READY</div>
+        <div id="fin-sub" style="font-family:'JetBrains Mono',monospace;font-size:28px;color:#A1A1AA;margin-top:8px">3840 x 2160 · 60 FPS</div>
+      </div>
+    </div>
+  </div>
+  <script type="module">
+    import { THREE, EffectComposer, RenderPass, UnrealBloomPass, OutputPass } from "./assets/vendor/three-kit.mjs";
+    import { createThreeStage } from "./assets/vendor/hf-motion-kit.mjs";
+    import { createTechGridShaderMaterial } from "./assets/vendor/hf-shaders.mjs";
+    import {
+      addLightingPreset, createExplodedTechArchitecture, createFloatingIsometricCards,
+      create3DBarCharts, create3DClosingEmblem, mountCinematicClosingTitle,
+      createCinematicCameraReveal
+    } from "./assets/components/index.mjs";
+
+    const tl = gsap.timeline({ paused: true });
+    const camRig = createCinematicCameraReveal({ preset: "isometric-pan", width: 1920, height: 1080, duration: 3.8, orthographic: true });
+    createThreeStage(THREE, { EffectComposer, RenderPass, UnrealBloomPass, OutputPass }, {
+      canvas: document.getElementById("c2"),
+      width: 1920,
+      height: 1080,
+      readyKey: "s2_arch_closing",
+      bloom: { strength: 0.26, radius: 0.25, threshold: 0.82 },
+      camera: camRig.camera,
+      timeline: tl,
+      duration: 3.8,
+      seed: 5060,
+      buildScene: ({ scene }) => {
+        addLightingPreset(scene, "cyberIso");
+        const gridMat = createTechGridShaderMaterial(THREE);
+        const floor = new THREE.Mesh(new THREE.PlaneGeometry(48, 48), gridMat);
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.y = -2.9;
+        scene.add(floor);
+
+        const arch = createExplodedTechArchitecture({ isPortrait: false, scale: 0.78 });
+        arch.group.position.set(-4.0, -0.35, -0.8);
+        const cards = createFloatingIsometricCards({ isPortrait: false });
+        cards.group.scale.setScalar(0.68);
+        cards.group.position.set(0.15, 0.25, 0.2);
+        const bars = create3DBarCharts({
+          isPortrait: false,
+          totalWidth: 2.5,
+          bars: [
+            { label: "SYNC", value: 100, valueLabel: "100%", color: "#22D3EE" },
+            { label: "4K", value: 96, valueLabel: "2160p", color: "#818CF8" },
+            { label: "FPS", value: 100, valueLabel: "60", color: "#6366F1" },
+            { label: "LUFS", value: 92, valueLabel: "-14", color: "#10B981" },
+          ],
+        });
+        bars.group.position.set(4.1, -1.05, 0.1);
+        bars.group.scale.setScalar(0.86);
+        const emblem = create3DClosingEmblem({ radius: 1.15 });
+        emblem.group.scale.setScalar(0.62);
+        emblem.group.position.set(3.8, 1.85, -0.3);
+
+        scene.add(arch.group, cards.group, bars.group, emblem.group);
+        return (t) => {
+          camRig.update(t);
+          gridMat.uniforms.uTime.value = t;
+          arch.update(t);
+          cards.update(t, 2.0);
+          bars.update(t);
+          emblem.update(t);
+        };
+      },
+    });
+    mountCinematicClosingTitle({ timeline: tl, totalDuration: 3.8 });
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s2_arch_closing"] = tl;
+  </script>
+</template>

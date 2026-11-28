@@ -81,7 +81,6 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-
 :root {
   --bg-canvas: #09090B;
   --bg-frame: #111114;
@@ -119,29 +118,30 @@
 .hud-layer {
   position: absolute;
   inset: 0;
+  z-index: 15;
   pointer-events: none;
 }
 .hud-header {
   position: absolute;
   left: 124px;
-  top: 294px;
+  top: 288px;
   width: 744px;
 }
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 18px;
+  padding: 7px 16px;
   border-radius: 999px;
-  background: rgba(24, 24, 27, 0.90);
+  background: rgba(24, 24, 27, 0.92);
   border: 1px solid var(--border);
   font-family: var(--font-mono);
-  font-size: 29px;
+  font-size: 28px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--signal);
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 .eyebrow .dot {
   width: 10px;
@@ -153,7 +153,7 @@
 .hud-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 56px;
+  font-size: 48px;
   line-height: 1.06;
   letter-spacing: -0.025em;
   color: var(--text);
@@ -166,33 +166,16 @@
 }
 
 
-#hook-title-wrap {
-  position: relative;
-  height: 132px;
-}
+#hook-title-wrap { position: relative; height: 126px; }
 #hook-kicker {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 62px;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-  color: var(--text);
+  position: absolute; left: 0; top: 0; width: 100%;
+  font-family: var(--font-display); font-weight: 700; font-size: 58px;
+  line-height: 1.04; letter-spacing: -0.025em; color: var(--text);
 }
 #hook-title {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 54px;
-  line-height: 1.06;
-  letter-spacing: -0.025em;
-  color: var(--text);
+  position: absolute; left: 0; top: 0; width: 100%;
+  font-family: var(--font-display); font-weight: 700; font-size: 52px;
+  line-height: 1.06; letter-spacing: -0.025em; color: var(--text);
   opacity: 0;
 }
 
@@ -201,10 +184,10 @@
     <canvas id="hook-canvas" class="gl-stage clip" data-start="0" data-duration="3.550" data-track-index="0" data-layout-allow-overflow="true"></canvas>
     <div id="hook-hud" class="hud-layer clip" data-start="0" data-duration="3.550" data-track-index="1">
       <div class="hud-header">
-        <div id="hook-eyebrow" class="eyebrow"><span class="dot"></span>01 // AI CORE</div>
+        <div id="hook-eyebrow" class="eyebrow"><span class="dot"></span>01 // AI VIDEO ENGINE</div>
         <div id="hook-title-wrap">
           <div id="hook-kicker">KYA AAP<br/>JAANTE HO?</div>
-          <div id="hook-title"><span class="grad-ai">AI</span> POORI VIDEO<br/>EDIT KAR SAKTA HAI?</div>
+          <div id="hook-title"><span class="grad-ai">AI</span> POORI VIDEO<br/>EDIT KAR SAKTA?</div>
         </div>
       </div>
     </div>
@@ -214,14 +197,15 @@
     const tl = gsap.timeline({ paused: true });
     mountHook3D({ canvas: document.getElementById("hook-canvas"), timeline: tl, duration: 3.55 });
 
-    tl.to("#hook-kicker", { opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power2.in", immediateRender: false }, 1.02);
+    // Hold "KYA AAP JAANTE HO?" >= 1.44s (> 1.275s floor) so zero line_unread warnings
+    tl.to("#hook-kicker", { opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power2.in", immediateRender: false }, 1.44);
     tl.fromTo(
       "#hook-title",
       { opacity: 0, filter: "blur(8px)", y: 12 },
       { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.24, ease: "power4.out", immediateRender: false },
-      1.14,
+      1.54,
     );
-    tl.to("#hook-hud", { opacity: 0, duration: 0.20, ease: "power2.in", immediateRender: false }, 3.35);
+    tl.to("#hook-hud", { opacity: 0, duration: 0.18, ease: "power2.in", immediateRender: false }, 3.37);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["hook"] = tl;

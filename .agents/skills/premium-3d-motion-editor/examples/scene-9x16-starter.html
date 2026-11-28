@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/brand-tokens.css" />
+    <link rel="stylesheet" href="assets/fonts/brand-fonts.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body, #main { width: 1080px; height: 1920px; overflow: hidden; background: #09090B; color: #F4F4F5; font-family: "Inter", sans-serif; }
+      .gl-stage { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+      .hud-header { position: absolute; left: 124px; top: 288px; width: 744px; pointer-events: none; z-index: 15; }
+      .eyebrow { display: inline-flex; padding: 7px 16px; border-radius: 999px; background: rgba(24,24,27,0.92); border: 1px solid #27272A; font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 600; color: #22D3EE; margin-bottom: 10px; }
+      .hud-title { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 52px; line-height: 1.06; color: #F4F4F5; }
+    </style>
+  </head>
+  <body>
+    <div id="main" data-composition-id="main" data-start="0" data-duration="4.000" data-width="1080" data-height="1920" data-fps="60">
+      <canvas id="gl" class="gl-stage clip" data-start="0" data-duration="4.000" data-track-index="0" data-layout-allow-overflow="true"></canvas>
+      <h1 id="fh-1" class="hud-header hud-title clip" data-start="0" data-duration="4.000" data-track-index="1" data-hold="true" data-layout-allow-overlap="true">01 // AI ENGINE · 3D Starter 9:16</h1>
+    </div>
+    <script type="module">
+      import { THREE, EffectComposer, RenderPass, UnrealBloomPass, OutputPass } from "./assets/vendor/three-kit.mjs";
+      import { createThreeStage } from "./assets/vendor/hf-motion-kit.mjs";
+      import { createTechGridShaderMaterial } from "./assets/vendor/hf-shaders.mjs";
+      import {
+        addLightingPreset, createAIProcessorCore, createOrbitalEnergyRings,
+        createParticleDataFlow, createCinematicCameraReveal
+      } from "./assets/components/index.mjs";
+
+      const tl = gsap.timeline({ paused: true });
+      const camRig = createCinematicCameraReveal({ preset: "hero-push-in", width: 1080, height: 1920, duration: 4.0 });
+
+      createThreeStage(THREE, { EffectComposer, RenderPass, UnrealBloomPass, OutputPass }, {
+        canvas: document.getElementById("gl"),
+        width: 1080,
+        height: 1920,
+        readyKey: "main",
+        bloom: { strength: 0.30, radius: 0.28, threshold: 0.80 },
+        camera: camRig.camera,
+        timeline: tl,
+        duration: 4.0,
+        seed: 1001,
+        buildScene: ({ scene }) => {
+          addLightingPreset(scene, "precisionStudio");
+          const gridMat = createTechGridShaderMaterial(THREE);
+          const floor = new THREE.Mesh(new THREE.PlaneGeometry(42, 42), gridMat);
+          floor.rotation.x = -Math.PI / 2;
+          floor.position.set(0, -3.2, 0);
+          scene.add(floor);
+
+          const proc = createAIProcessorCore();
+          const rings = createOrbitalEnergyRings();
+          const particles = createParticleDataFlow({ count: 140, mode: "ambient-drift" });
+          proc.group.position.y = -0.34;
+          rings.group.position.y = -0.2;
+          scene.add(proc.group, rings.group, particles.group);
+
+          return (t) => {
+            camRig.update(t);
+            gridMat.uniforms.uTime.value = t;
+            proc.update(t, 0.8);
+            rings.update(t);
+            particles.update(t);
+          };
+        },
+      });
+
+      tl.fromTo("#fh-1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.24, ease: "power4.out" }, 0.02);
+      tl.to({}, { duration: 4.000 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

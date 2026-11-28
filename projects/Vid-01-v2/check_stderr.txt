@@ -1,19 +1,18 @@
-[hyperframes] check: the report is saved to /Users/pawanuniyara/Desktop/AI-Video-Editor/projects/Vid-01-v2/project/.hyperframes/artifacts/checks/cb8c2eb7-205d-40c5-8d2b-ffb9dcd68606.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: the report is saved to /Users/pawanuniyara/Desktop/AI-Video-Editor/projects/Vid-01-v2/project/.hyperframes/artifacts/checks/7a9d9b6e-5129-4e25-94bd-994b32a432e0.json when the check ends, unless a warning says it could not be saved
 [hyperframes] check: starting Chrome
 [hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)")
 [hyperframes] check: loading the page
 [hyperframes] check: waiting for the page to be ready
 [hyperframes] check: checking samples
-[hyperframes] check: samples 1/10
-[hyperframes] check: samples 2/10
-[hyperframes] check: samples 3/10
-[hyperframes] check: samples 4/10
-[hyperframes] check: samples 5/10
-[hyperframes] check: samples 6/10
-[hyperframes] check: samples 7/10
-[hyperframes] check: samples 8/10
-[hyperframes] check: samples 9/10
-[hyperframes] check: samples 10/10
+[hyperframes] check: samples 1/9
+[hyperframes] check: samples 2/9
+[hyperframes] check: samples 3/9
+[hyperframes] check: samples 4/9
+[hyperframes] check: samples 5/9
+[hyperframes] check: samples 6/9
+[hyperframes] check: samples 7/9
+[hyperframes] check: samples 8/9
+[hyperframes] check: samples 9/9
 [hyperframes] check: running the overlap pass
 [hyperframes] check: craft 1/236
 [hyperframes] check: craft 2/236
@@ -279,4 +278,4 @@
 [hyperframes] check: analyzing the samples
 [hyperframes] check: analyze 1/3
 [hyperframes] check: analyze 2/3
-[hyperframes] check: report saved to /Users/pawanuniyara/Desktop/AI-Video-Editor/projects/Vid-01-v2/project/.hyperframes/artifacts/checks/cb8c2eb7-205d-40c5-8d2b-ffb9dcd68606.json
+[hyperframes] check: report saved to /Users/pawanuniyara/Desktop/AI-Video-Editor/projects/Vid-01-v2/project/.hyperframes/artifacts/checks/7a9d9b6e-5129-4e25-94bd-994b32a432e0.json

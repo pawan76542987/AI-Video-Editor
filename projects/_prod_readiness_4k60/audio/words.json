@@ -1,0 +1,91 @@
+[
+ {
+  "start": 0.0,
+  "end": 5.7,
+  "text": "Native four K sixty frame rendering, driven by deterministic Three.js shaders and synced",
+  "words": [
+   {
+    "w": "Native",
+    "s": 0.0,
+    "e": 0.3
+   },
+   {
+    "w": "four",
+    "s": 0.3,
+    "e": 0.56
+   },
+   {
+    "w": "K",
+    "s": 0.56,
+    "e": 0.8
+   },
+   {
+    "w": "sixty",
+    "s": 0.8,
+    "e": 1.12
+   },
+   {
+    "w": "frame",
+    "s": 1.12,
+    "e": 1.58
+   },
+   {
+    "w": "rendering,",
+    "s": 1.58,
+    "e": 2.1
+   },
+   {
+    "w": "driven",
+    "s": 3.02,
+    "e": 3.14
+   },
+   {
+    "w": "by",
+    "s": 3.14,
+    "e": 3.44
+   },
+   {
+    "w": "deterministic",
+    "s": 3.44,
+    "e": 4.04
+   },
+   {
+    "w": "Three",
+    "s": 4.04,
+    "e": 4.36
+   },
+   {
+    "w": ".js",
+    "s": 4.36,
+    "e": 4.74
+   },
+   {
+    "w": "shaders",
+    "s": 4.74,
+    "e": 5.14
+   },
+   {
+    "w": "and",
+    "s": 5.14,
+    "e": 5.36
+   },
+   {
+    "w": "synced",
+    "s": 5.36,
+    "e": 5.7
+   }
+  ]
+ },
+ {
+  "start": 5.7,
+  "end": 6.22,
+  "text": "captions.",
+  "words": [
+   {
+    "w": "captions.",
+    "s": 5.7,
+    "e": 6.22
+   }
+  ]
+ }
+]

@@ -1,0 +1,57 @@
+/* [Brand Name] (AI-Video-Editor) — Brand Design Tokens
+ * Aesthetic: Dark Precision Tech | Palette: Electric Indigo + Cyan Signal
+ * Master Reference: 16:9 4K (3840x2160 @ 60fps)
+ */
+
+:root {
+  /* Backgrounds & Surfaces */
+  --brand-bg-canvas: #09090B;
+  --brand-bg-frame: #111114;
+  --brand-bg-surface: #18181B;
+  --brand-bg-surface-hover: #222227;
+  --brand-bg-caption-pill: rgba(24, 24, 27, 0.85);
+  --brand-bg-backdrop-dim: rgba(9, 9, 11, 0.55);
+
+  /* Borders & Hairlines */
+  --brand-border-hairline: #27272A;
+  --brand-border-subtle: rgba(255, 255, 255, 0.08);
+  --brand-border-accent-ring: rgba(99, 102, 241, 0.45);
+
+  /* Brand & Signal Accents */
+  --brand-accent-primary: #6366F1;
+  --brand-accent-primary-light: #818CF8;
+  --brand-accent-primary-glow: rgba(99, 102, 241, 0.18);
+  --brand-accent-signal: #22D3EE;
+  --brand-accent-signal-soft: rgba(34, 211, 238, 0.14);
+  --brand-gradient-primary: linear-gradient(135deg, #6366F1 0%, #22D3EE 100%);
+
+  /* Text Hierarchy */
+  --brand-text-primary: #F4F4F5;
+  --brand-text-secondary: #A1A1AA;
+  --brand-text-muted: #71717A;
+
+  /* Semantic / Code & Diagram Callouts */
+  --brand-semantic-success: #10B981;
+  --brand-semantic-warning: #F59E0B;
+  --brand-semantic-error: #F43F5E;
+  --brand-semantic-info: #38BDF8;
+
+  /* Typography */
+  --brand-font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --brand-font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --brand-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Shadows (1080p scale = 0.5x of 4K values) */
+  --brand-radius-window-4k: 20px;
+  --brand-radius-pip-4k: 16px;
+  --brand-radius-card-4k: 14px;
+  --brand-radius-badge-4k: 10px;
+  --brand-shadow-window: 0 24px 64px rgba(0, 0, 0, 0.65);
+  --brand-shadow-pip: 0 12px 32px rgba(99, 102, 241, 0.18);
+
+  /* Motion Timing */
+  --brand-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --brand-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --brand-duration-zoom: 320ms;
+  --brand-duration-transition: 200ms;
+}

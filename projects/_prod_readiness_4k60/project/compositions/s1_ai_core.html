@@ -1,0 +1,161 @@
+<template id="s1_ai_core-template">
+  <style>
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/Space-Grotesk-600.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/Space-Grotesk-700.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/Inter-400.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/Inter-500.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/Inter-600.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/Inter-700.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/JetBrains-Mono-400.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/JetBrains-Mono-500.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/JetBrains-Mono-600.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/JetBrains-Mono-700.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #09090B; color: #F4F4F5; font-family: "Inter", sans-serif; }
+.gl { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+.hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+.hdr { position: absolute; left: 112px; top: 68px; max-width: 820px; }
+.badge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px; background: rgba(24,24,27,0.92); border: 1px solid #27272A; font-family: "JetBrains Mono", monospace; font-size: 28px; color: #22D3EE; margin-bottom: 10px; }
+.ttl { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 60px; line-height: 1.06; color: #F4F4F5; }
+  </style>
+  <div id="root" data-composition-id="s1_ai_core" data-width="1920" data-height="1080" data-start="0" data-duration="2.300">
+    <canvas id="c1" class="gl clip" data-start="0" data-duration="2.300" data-track-index="0" data-layout-allow-overflow="true"></canvas>
+    <div id="h1" class="hud clip" data-start="0" data-duration="2.300" data-track-index="1">
+      <div class="hdr" data-hold="true">
+        <div class="badge">01 // NATIVE 4K60 WEBGL2</div>
+        <div class="ttl">Deterministic Three.js Shaders</div>
+      </div>
+    </div>
+  </div>
+  <script type="module">
+    import { THREE, EffectComposer, RenderPass, UnrealBloomPass, OutputPass } from "./assets/vendor/three-kit.mjs";
+    import { createThreeStage } from "./assets/vendor/hf-motion-kit.mjs";
+    import { createTechGridShaderMaterial } from "./assets/vendor/hf-shaders.mjs";
+    import {
+      addLightingPreset, createAIProcessorCore, createOrbitalEnergyRings,
+      createAnimatedNetworkNodes, createParticleDataFlow, createGlowingConnectionLines,
+      createCinematicCameraReveal
+    } from "./assets/components/index.mjs";
+
+    const tl = gsap.timeline({ paused: true });
+    const camRig = createCinematicCameraReveal({ preset: "hero-push-in", width: 1920, height: 1080, duration: 2.3 });
+    createThreeStage(THREE, { EffectComposer, RenderPass, UnrealBloomPass, OutputPass }, {
+      canvas: document.getElementById("c1"),
+      width: 1920,
+      height: 1080,
+      readyKey: "s1_ai_core",
+      bloom: { strength: 0.28, radius: 0.26, threshold: 0.80 },
+      camera: camRig.camera,
+      timeline: tl,
+      duration: 2.3,
+      seed: 4060,
+      buildScene: ({ scene }) => {
+        addLightingPreset(scene, "precisionStudio");
+        const gridMat = createTechGridShaderMaterial(THREE);
+        const floor = new THREE.Mesh(new THREE.PlaneGeometry(48, 48), gridMat);
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.y = -2.8;
+        scene.add(floor);
+
+        const proc = createAIProcessorCore({ chipLabel: "4K60 // WEBGL2", size: 2.6 });
+        proc.group.position.set(0, -0.25, 0);
+        const rings = createOrbitalEnergyRings({ baseRadius: 1.5 });
+        rings.group.position.set(0, -0.15, 0);
+        const nodes = createAnimatedNetworkNodes({ nodeCount: 20, spread: [7.2, 3.6, 2.2] });
+        nodes.group.position.set(0, 0.2, -4.6);
+        const particles = createParticleDataFlow({ count: 130, bounds: [7.2, 3.6, 4.2], mode: "ambient-drift" });
+        const links = createGlowingConnectionLines({
+          connections: [
+            { from: [0, 0.1, 0], to: [-3.3, 1.1, 0.6], color: "#22D3EE" },
+            { from: [0, 0.1, 0], to: [3.3, -0.8, 0.6], color: "#6366F1" },
+          ],
+        });
+        scene.add(proc.group, rings.group, nodes.group, particles.group, links.group);
+
+        return (t) => {
+          camRig.update(t);
+          gridMat.uniforms.uTime.value = t;
+          proc.update(t, 0.85);
+          rings.update(t);
+          nodes.update(t);
+          particles.update(t);
+          links.update(t);
+        };
+      },
+    });
+    tl.fromTo(".hdr", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.22, ease: "power4.out" }, 0.02);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s1_ai_core"] = tl;
+  </script>
+</template>

@@ -1,0 +1,133 @@
+<template id="captions-template">
+  <style>
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/Space-Grotesk-600.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/Space-Grotesk-700.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/Inter-400.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/Inter-500.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/Inter-600.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/Inter-700.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("assets/fonts/JetBrains-Mono-400.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("assets/fonts/JetBrains-Mono-500.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("assets/fonts/JetBrains-Mono-600.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("assets/fonts/JetBrains-Mono-700.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+#root { position: absolute; inset: 0; overflow: hidden; background: transparent; pointer-events: none; }
+.cap-stage {
+  position: absolute;
+  left: 360px; width: 1200px; bottom: 88px; height: 118px;
+  display: flex; align-items: center; justify-content: center; overflow: visible;
+}
+.cap-group {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  overflow: visible; opacity: 0; visibility: hidden;
+}
+.cap-pill {
+  display: inline-flex; flex-wrap: wrap; justify-content: center;
+  gap: 6px 12px; padding: 12px 22px; border-radius: 14px;
+  background: rgba(24, 24, 27, 0.92); border: 1px solid #27272A;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55); overflow: visible;
+}
+.cw {
+  display: inline-block; font-family: "Inter", sans-serif; font-weight: 600;
+  font-size: 34px; line-height: 1.24; color: #F4F4F5; letter-spacing: -0.01em;
+}
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080" data-start="0" data-duration="6.100">
+    <div id="cap-stage" class="cap-stage clip" data-start="0" data-duration="6.100" data-track-index="0">
+      <div id="cg-0" class="cap-group"><div class="cap-pill"><span id="cw-0-0" class="cw">Native</span> <span id="cw-0-1" class="cw">four</span> <span id="cw-0-2" class="cw">K</span> <span id="cw-0-3" class="cw">sixty</span> <span id="cw-0-4" class="cw">frame</span></div></div>
+      <div id="cg-1" class="cap-group"><div class="cap-pill"><span id="cw-1-0" class="cw">rendering,</span></div></div>
+      <div id="cg-2" class="cap-group"><div class="cap-pill"><span id="cw-2-0" class="cw">driven</span> <span id="cw-2-1" class="cw">by</span> <span id="cw-2-2" class="cw">deterministic</span> <span id="cw-2-3" class="cw">Three</span> <span id="cw-2-4" class="cw">.js</span></div></div>
+      <div id="cg-3" class="cap-group"><div class="cap-pill"><span id="cw-3-0" class="cw">shaders</span> <span id="cw-3-1" class="cw">and</span> <span id="cw-3-2" class="cw">synced</span> <span id="cw-3-3" class="cw">captions.</span></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const CAP = [[0,0.02,1.55,1.45,[[0,0.02,0.045,0.3],[1,0.3,0.045,0.56],[2,0.56,0.045,0.8],[3,0.8,0.045,1.12],[4,1.12,0.045,1.51]]],[1,1.55,2.38,2.28,[[0,1.58,0.045,2.1]]],[2,2.467,4.187,4.087,[[0,2.497,0.045,2.617],[1,2.617,0.045,2.917],[2,2.917,0.045,3.517],[3,3.517,0.045,3.837],[4,3.837,0.045,4.147]]],[3,4.187,5.977,5.877,[[0,4.217,0.045,4.617],[1,4.617,0.045,4.837],[2,4.837,0.045,5.177],[3,5.177,0.045,5.697]]]];
+      const tl = gsap.timeline({ paused: true });
+      for (const [gi, gs, ge, exitAt, words] of CAP) {
+        tl.set("#cg-" + gi, { opacity: 0, visibility: "hidden" }, 0);
+        tl.set("#cg-" + gi, { visibility: "visible" }, gs);
+        tl.fromTo("#cg-" + gi, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, gs);
+        for (const [wi, ws, inDur, outAt] of words) {
+          tl.to("#cw-" + gi + "-" + wi, { color: "#22D3EE", scale: 1.04, duration: inDur, ease: "power2.out" }, ws);
+          tl.to("#cw-" + gi + "-" + wi, { color: "#A1A1AA", scale: 1.0, duration: 0.06, ease: "power2.out" }, outAt);
+        }
+        tl.to("#cg-" + gi, { opacity: 0, duration: 0.09, ease: "power2.in" }, exitAt);
+        tl.set("#cg-" + gi, { opacity: 0, visibility: "hidden" }, ge);
+      }
+      window.__timelines = window.__timelines || {};
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

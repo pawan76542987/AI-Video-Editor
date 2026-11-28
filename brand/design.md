@@ -24,3 +24,5 @@
 ## Feedback-Based Editing Rules (Dated Log)
 *(Add new creator notes here with `YYYY-MM-DD` date; update `brand/design.json` if a numeric/color token changes.)*
 - `2026-11-27`: Initialized `brand/design.json` and `brand/design.md` from existing `brand/color-palette.json` and `brand/brand-guidelines.md`.
+- `2026-11-28`: Approved `Vid-01-v2` 3D sophistication standard (`>= 60%` genuine Three.js / animated diagrams, `~30%` animated UI & word-highlighted Cyan captions, `<= 10%` text-only; audio mastered to `-14.0 LUFS` / `<= -1.0 dBTP`).
+- `2026-11-28`: Locked default future export profile to native **4K UHD @ 60 FPS** (`2160 × 3840` vertical, `3840 × 2160` horizontal), `540p @ 30 FPS` for approval previews, and `1080p @ 30/60 FPS` for social exports — rendered directly from HyperFrames sources with zero upscaling or duplicated frames (user overrides always allowed).

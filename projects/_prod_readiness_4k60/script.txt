@@ -1,0 +1,1 @@
+Native four K sixty frame rendering, driven by deterministic Three.js shaders and synced captions.
